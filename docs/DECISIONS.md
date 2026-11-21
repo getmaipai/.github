@@ -6,6 +6,12 @@ incident or review that prompted each. The rule itself lives in
 why, so the rule can be revisited on the facts rather than re-argued
 from memory. Newest first.
 
+## 2026-11-21: the Stack gets a local admin page and may run without Home (owner's ruling)
+
+Home may be down or absent, and some people want the engine layer without the family hub. Decided: the Stack serves one web admin page (one admin account, password set at first run from a one-time code, reset only by a local command on the machine; reachable on loopback and, when the admin switches it on, on the owner's own Tailscale address; sign-in always required, the network is never the login). It shows what runs, settings, restarts, updates, resources and profiles through the same `/stack/v1/*` routes Home uses. A person may also install and run the Stack alone and choose roles, models, priority and tier from that page, so a public release, a standalone installer, a README and a docs site for the Stack are allowed. Unchanged: pinning with checksums, loopback by default, no LAN exposure, no people beyond the one admin, no control of other tools, and nothing leaves the house. Design record: Stack `docs/plans/admin-and-standalone-2026-11-21.md`; rule text: Stack `AGENTS.md`, "Standalone and admin exception".
+
+Owner-approved: 2026-11-21
+
 ## 2026-10-16: fast iteration gate, GATE-FAST-01 (owner's ruling)
 
 After one week of the tiered workflow the gate was the bottleneck: 1527 runs, 56 hours wall, 10 hours waiting for the lock, 83% of full gates red, 31% of reds flaky, and the `main-gate` loop reverted 7 good commits on false reds. Decided: `main-gate` runs once a day and only reports (no auto-revert, no loop); flaky network and wall-clock tests move to a bench lane (`check.sh --bench`) and out of the gate; T2 is the safety and auth surface only (auth, credentials, consent, child and teen gates, migrations, `RULES.md`, `check.sh`, `wt.sh`), so pins, plans, the turn pipeline and spec records are T1; a gate stamp counts for 4 hours; `wt.sh land` re-gates after a rebase only when the rebase touched a pin or a file the branch changed; backend and frontend test shards cap at 2 so two sessions fit on the machine. Design record: `docs/dev.md` GATE-FAST-01 in `home`.
