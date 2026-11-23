@@ -60,6 +60,9 @@ best design on merit, then check it against a rule; a conflict is measured and r
   then `local-lane wait`; (4) Claude subscription sessions (weekly plan limits), which need a written reason steps 1 to 3 could not do the
   edit, test, build or flash; a session that finishes a turn there hands its next piece to step 1. Sonnet is the default subagent, Fable only when
   Jesse says. The dispatcher (`dispatch` skill) reads the diff and runs tests and gate. `docs/COORDINATION.md`.
+- **Small edits and standing reason (2026-11-22):** a decided change of at most 3 files with a test that can fail is edited by the session that holds
+  the context; helpers are for parallel lanes, long builds, flashing and wide reads. While Claude API and Codex credits are out, steps 1 and 2
+  are unavailable and briefs carry no per-brief reason paragraph. Never wait with a sleep, until or while loop; run it in the background.
 - **Keep workers busy (2026-11-18):** a coordinator keeps two ready briefs per track, answers each worker note with its next item the same turn
   (never "waiting"), and lists every worker as working or idle before ending a turn.
 - **A session that starts a session owns every ask it makes (2026-11-01):** read the child's transcript (`list_events`), send each ask to Jesse
