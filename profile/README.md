@@ -7,13 +7,15 @@
 
 <p align="center"><i>say it like "my pie"</i></p>
 
-<h3 align="center">Private, local AI that's actually yours.</h3>
+<h3 align="center">Your own AI, at home. For just you or everyone.</h3>
 
 <p align="center"><a href="https://getmaipai.github.io/"><b>getmaipai.github.io</b></a></p>
 
 <p align="center">
-Private, local AI for your family, on your own hardware, never the cloud.
+Private, local AI on your own hardware, for just you or your whole household. Nothing goes to the cloud.
 </p>
+
+<p align="center"><a href="https://github.com/getmaipai/home">MaiPai Home</a> · <a href="https://github.com/getmaipai/stack">MaiPai Stack</a></p>
 
 ---
 
@@ -25,7 +27,7 @@ Private, local AI for your family, on your own hardware, never the cloud.
         <img src="https://raw.githubusercontent.com/getmaipai/.github/main/brand/maipai-stack-icon-light.png" alt="MaiPai Stack" width="72">
       </picture>
     </td>
-    <td><b><a href="https://github.com/getmaipai/stack">MaiPai Stack</a></b><br>MaiPai Stack is the engine foundation of MaiPai Home: the headless service that installs, sizes, runs, watches, updates and tests the engines and models behind Home, and gives Home one stable address by role. It has no interface and no users of its own; Home is its only caller.</td>
+    <td><b><a href="https://github.com/getmaipai/stack">MaiPai Stack</a></b><br>MaiPai Stack is the foundation for local AI, at any size: it installs the engines and models, fits them in your computer's memory, runs and watches them, and tells you in plain words when one needs help, all behind one local address. It stands on its own, and MaiPai Home is built on it.</td>
   </tr>
   <tr>
     <td align="center" width="120">
@@ -34,7 +36,7 @@ Private, local AI for your family, on your own hardware, never the cloud.
         <img src="https://raw.githubusercontent.com/getmaipai/.github/main/brand/maipai-home-icon-light.png" alt="MaiPai Home" width="72">
       </picture>
     </td>
-    <td><b><a href="https://github.com/getmaipai/home">MaiPai Home</a></b><br>Your own private AI at home, with chat, voice, pictures and videos, on your own hardware - for protection, privacy, and independence.</td>
+    <td><b><a href="https://github.com/getmaipai/home">MaiPai Home</a></b><br>Your own AI, at home. For just you or everyone: chat, voice, pictures, video, music, podcasts and a robot friend, all in one private place on your own computer. Every part is optional, and Home is built on MaiPai Stack.</td>
   </tr>
 </table>
 
