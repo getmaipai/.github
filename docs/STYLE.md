@@ -102,13 +102,13 @@ Skeleton, in order:
 6. Status: honest maturity note ("pre-1.0, runs our own household daily,
    expect rough edges").
 7. Documentation links (user / developer / API), issues pointer.
-8. Development: a short paragraph at the bottom; users never scroll there.
+8. How it was built: one or two plain sentences saying AI helped build the
+   product and that all code is tested and scanned before release. No AI
+   names, no model-use talk (the install wizard covers models).
 9. The standard disclaimer block (docs/TRADEMARKS.md's wording, word for
-   word across repos), then, for a product with an AI feature, the
-   AI-outputs disclaimer paragraph (docs/SAFETY.md) directly under it:
-   the models are third-party and chosen by the person, outputs can be
-   wrong or harmful and are not professional advice, the person is
-   responsible for use, parents decide what children reach.
+   word across repos), collapsed in a `<details>` titled "Legal notice".
+   For a product with an AI feature the AI-outputs paragraph (docs/SAFETY.md)
+   shows in the install wizard, not in the README.
 10. The licence line, last.
 
 Hard limits (the calm budget):

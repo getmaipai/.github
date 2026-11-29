@@ -10,10 +10,10 @@ The formula: one sentence, bottom line up front. Suffixes are not repeated acros
 Private, local AI on your own hardware, for just you or your whole household. Nothing goes to the cloud.
 
 **stack, repo description (one sentence, at most 120 characters, the GitHub field):**
-The foundation for local AI at any size: installs, runs and watches your models. Stands alone, and powers MaiPai Home.
+Install, set up and manage your local AI in one place, and we keep it running. Stands alone; powers MaiPai Home.
 
 **stack (MaiPai Stack):**
-MaiPai Stack is the foundation for local AI, at any size: it installs the engines and models, fits them in your computer's memory, runs and watches them, and tells you in plain words when one needs help, all behind one local address. It stands on its own, and MaiPai Home is built on it.
+MaiPai Stack is the one place to install, set up and manage your local AI, then it keeps everything running: it installs the engines and models, fits them in your computer's memory, runs and watches them, and tells you in plain words when one needs help, all behind one local address. It stands on its own, and MaiPai Home is built on it.
 
 **stack, the why paragraph** (READMEs and dev docs copy this word for word, under the one-liner):
 Local AI is a pile of parts. One program runs the chat model, a different one turns speech into text, another turns text into speech, a small model listens for the wake word, and a fourth draws pictures. Each starts its own way, keeps its own files, needs its own slice of memory and breaks in its own way. Anyone who runs them hits the same questions: which models, how to install them, how to tune them, how to keep one job from slowing another, where the logs are. The Stack answers those once, for two people or twenty, one model or many. You ask for "chat" or "say this" at one local address and get an answer. The Stack decides which engine runs it, makes sure the right model file is there and untampered, keeps every engine fitting in memory at the same time, notices when one breaks and says how to fix it, and swaps a new build in, or back out, without your apps changing a line. Swap an engine, add a role, move to a bigger computer: nothing built on the Stack has to change. Without it, every product would carry its own copy of all that, and a kid asking for a picture could crash the family's chat.
