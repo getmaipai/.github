@@ -13,7 +13,7 @@ catalog lint refuses a notification without a level and a template.
 Repairs, Updates, backups, credentials, and robot health all use the same
 declarations, nothing bespoke.
 
-MaiPai Stack is one producer, never a second center: it emits one typed event feed (`/stack/v1/events`, replayable by `Last-Event-Id`) and has no channels, audiences or history of its own. Home's bridge (`backend/src/lib/stack/events.ts`) turns four of its events into declared notification types for household admins (`engines.update_available`, `engines.update_applied`, `engines.update_failed`, `engines.problem` for a health item opened at warning or critical), each with a repeat key so one item fires once, and passes the rest to the Engines page's live view. Everything a person sees about the engines is Home's notification system doing what it does for every other producer.
+MaiPai Stack is one producer and, for its own admin, one notifier. It emits one typed event feed (`/stack/v1/events`, replayable by `Last-Event-Id`) and has its own operator notifications: an event catalog, notifiers the admin turns on (the admin page bell, Telegram with the admin's own bot, ntfy, webhook, email), a sent log and an admin inbox, so a Stack running without Home still tells its admin about a model down, a full disk, an update or a browser session that needs a person. It holds no recipient for any other person. Home's bridge (`backend/src/lib/stack/events.ts`) still turns the Stack's events into declared notification types for household admins and is the only system that notifies people; Home keeps every per-person channel, address and quiet hour. (Owner-approved: 2026-12-01 (Jesse in chat).)
 
 ## Levels
 
