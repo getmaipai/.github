@@ -63,15 +63,18 @@ check, a model download).
   guaranteed. Even then ddgs is a second source beside SearXNG, never the
   only one. The privacy page row shows only while the helper runs and
   DuckDuckGo is picked.
-- **Max research mode may read the open web for people who hold the Max
-  grant (owner's ruling, 2026-11-01).** Only adults hold the Max grant;
-  teens and children get no Max, so this path never runs for them. It
+- **Research may read the open web, and an adult's question gets automatic depth (owner's ruling, 2026-12-07, which replaces the
+  2026-11-01 Max-only ruling).** For every adult's written chat turn, Home researches in as many rounds as the question needs:
+  the model asks for depth with the search tool, a deep question starts at 4 rounds, and it grows to at most 12 only while the
+  analysis still lists uncovered parts and the last round found a new source. A person's own Thinking or Max pick still works.
+  Teens, children and spoken turns stay at one search round, so this path never runs for them. It
   counts as an allowed search, so it is not phone-home. Each question gets
   a budget: at most 12 searches and 40 pages, 4 pages per site, 3 seconds
   between requests to one site, and a site that answers 403 or 429 is
   skipped for the rest of the question while the other sites are still
-  read (`THIRD-PARTY-SERVICES.md`). An admin off switch, the setting
-  `research.max_web`, turns it off; off means Max research uses the
+  read (`THIRD-PARTY-SERVICES.md`). One deep run per household runs at a time; a second one
+  searches once instead of waiting. An admin off switch, the setting
+  `research.max_web`, turns it off; off means deep research uses the
   offline reference library only. Page text is read to write the answer
   and is not stored beyond the cited sources kept with that message. A
   query carries only the person's own question text, with no household
@@ -87,3 +90,4 @@ MaiPai Stack keeps no privacy page. It publishes its outbound endpoints as rows 
 
 Owner-approved: 2026-10-07
 Owner-approved: 2026-11-01
+Owner-approved: 2026-12-07 (Jesse in chat)
