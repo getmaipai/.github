@@ -28,7 +28,8 @@ if [ -d standards/schemas ]; then
   fi
 
   echo "== standards: bun test"
-  (cd standards && bun install --silent && bun test)
+  # bun 1.4.3 ignores the [test] timeout in bunfig.toml, so pass the same 60000 ms here (the default 5 s flakes under load).
+  (cd standards && bun install --silent && bun test --timeout 60000)
 
   echo "== standards: ruff"
   (cd standards && uv run --frozen ruff check . && uv run --frozen ruff format --check .)
