@@ -52,6 +52,13 @@ export type Page = {
 };
 
 const stripCode = (s: string) => s.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
+// Prose only: keep the visible label of a link or image, drop its target, reference definitions, HTML tags (and so their
+// href and src attributes), bare web addresses and angle-bracket URLs.
+const proseOnly = (s: string) => s
+  .replace(/^[ \t]*\[[^\]]+\]:[ \t]*\S+.*$/gm, '')
+  .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/<\/?[a-zA-Z][^>]*>/g, '')
+  .replace(/\bhttps?:\/\/[^\s)>]+/g, '');
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 export function splitFrontMatter(raw: string): { front: FrontMatter | null; body: string } {
@@ -140,9 +147,9 @@ export function checkPage(page: Page, ctx: Ctx): string[] {
   if (audience === 'user') {
     // A user page is plain: no setting keys or internal ticket IDs in the text. Commands and paths in code font are
     // allowed (the reader types or opens them), and so is "API" where another program's screen says it.
-    const bare = body.replace(/```[\s\S]*?```/g, '');
+    const bare = proseOnly(body.replace(/```[\s\S]*?```/g, ''));
     if ([...bare.matchAll(/\bstack\.[a-z_]+\.[a-z_.]+/g)].some((m) => !/\.(log|json|md)$/.test(m[0])) || /\b[A-Z]{2,}(-[A-Z0-9]+)*-\d+\b/.test(bare)) out.push('user-jargon');
-    if (USER_AVOID.test(stripCode(body))) out.push('user-wording');
+    if (USER_AVOID.test(proseOnly(stripCode(body)))) out.push('user-wording');
     if (/!/.test(bare.replace(/!\[/g, ''))) out.push('user-exclaim');
   }
 
@@ -195,7 +202,7 @@ export function checkPage(page: Page, ctx: Ctx): string[] {
   // Voice
   if (text.includes('—')) out.push('em-dash');
   if (EMOJI.test(text)) out.push('emoji');
-  if (BANNED_WORDS.test(text)) out.push('filler-word');
+  if (BANNED_WORDS.test(proseOnly(text))) out.push('filler-word');
 
   if (isReadme) out.push(...checkReadme(body, ctx));
   return [...new Set(out)];

@@ -8,7 +8,12 @@ assets) changes with ordinary commits and isn't separately versioned.
 
 ## [Unreleased]
 
-Nothing since std-v0.4.0.
+Nothing since std-v0.4.1.
+
+## [std-v0.4.1] - 2026-12-08
+
+### Fixed
+- The docs gate's `user-wording`, `user-jargon` and `filler-word` rules scan prose only: link targets, image paths, reference definitions, HTML tags and web addresses are dropped first, so a link to `docs/user/install.md` no longer fails a user page. The visible link text is still checked.
 
 ## [std-v0.4.0] - 2026-12-08
 

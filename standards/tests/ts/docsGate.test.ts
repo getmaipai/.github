@@ -60,6 +60,13 @@ describe('one test per rule id', () => {
   test('user-jargon: paths, commands and API are allowed', () => expect(page(good('how-to', 'user') + '\nRun `curl -fsSL x | bash`, open /admin/ and copy the API key from stack.log.\n')).not.toContain('user-jargon'));
   test('user-wording', () => expect(page(good('how-to', 'user') + '\nClick on Save to enable it.\n')).toContain('user-wording'));
   test('user-exclaim', () => expect(page(good('how-to', 'user') + '\nYou are done!\n')).toContain('user-exclaim'));
+  test('user-wording: a link target with user/ in the path is not wording', () => expect(rulesOf({ 'docs/p.md': good('how-to', 'user') + '\nSee [Install](user/install.md) and ![Admin page](images/user/admin.png).\n', 'docs/user/install.md': 'x', 'docs/images/user/admin.png': 'x' })).toEqual([]));
+  test('user-wording: the visible text "the user" still fails', () => expect(page(good('how-to', 'user') + '\nAsk [the user](https://example.com/g) to sign in.\n')).toContain('user-wording'));
+  test('user-wording: a bare web address with user in it is not wording', () => expect(page(good('how-to', 'user') + '\nOpen https://example.com/user/setup to start.\n')).not.toContain('user-wording'));
+  test('user-wording: a reference-style link definition and an HTML href are not wording', () => expect(rulesOf({ 'docs/p.md': good('how-to', 'user') + '\nSee [Install][i] or <a href="user/install.md">Install again</a>.\n\n[i]: user/install.md\n', 'docs/user/install.md': 'x' })).toEqual([]));
+  test('user-jargon: a setting key in a link target is not prose', () => expect(page(good('how-to', 'user') + '\n[Engine docs](https://example.com/stack.engines.default).\n')).not.toContain('user-jargon'));
+  test('user-jargon: a setting key in the visible link text still fails', () => expect(page(good('how-to', 'user') + '\n[Set stack.engines.default](https://example.com/a).\n')).toContain('user-jargon'));
+  test('filler-word: a link target with a filler word in the path is not prose', () => expect(page(good() + '\n[Engine notes](https://example.com/robust-engines).\n')).not.toContain('filler-word'));
   test('user rules do not apply to a developer page', () => expect(page(good() + '\nSimply click on it!\n')).not.toContain('user-wording'));
 });
 

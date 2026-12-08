@@ -5,7 +5,7 @@ repo pins by tag and calls from its own `scripts/check.sh`. The prose half
 (what the rules say and why) lives in [`../CLAUDE.md`](../CLAUDE.md) and the
 `docs/` tree beside it; this package is what actually runs.
 
-Current version: **std-v0.4.0** (see [`VERSION`](VERSION)).
+Current version: **std-v0.4.1** (see [`VERSION`](VERSION)).
 
 ## What v0.1 shipped
 
@@ -110,9 +110,9 @@ steps first, then calls the core:
 
 ```bash
 STANDARDS_REPO="${MAIPAI_STANDARDS_DIR:-../.github}"
-STD_TAG="std-v0.4.0"
+STD_TAG="std-v0.4.1"
 if [ ! -x "$STANDARDS_REPO/standards/bin/ensure-tag.sh" ]; then
-  echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.0 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
+  echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.1 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
   exit 1
 fi
 STANDARDS_DIR="$(bash "$STANDARDS_REPO/standards/bin/ensure-tag.sh" "$STD_TAG")"

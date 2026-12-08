@@ -6,15 +6,15 @@ audience: developer
 
 # Adopt the docs gate in a repo
 
-Bump `STD_TAG` to `std-v0.4.0` in your `scripts/check.sh`, write the first baseline once, then fix the listed pages over time. The gate runs inside the standards core, so `scripts/check.sh --docs` runs it with no other wiring.
+Bump `STD_TAG` to `std-v0.4.1` in your `scripts/check.sh`, write the first baseline once, then fix the listed pages over time. The gate runs inside the standards core, so `scripts/check.sh --docs` runs it with no other wiring.
 
 ## Change two lines in scripts/check.sh
 
 The core is already called as `bash "$STANDARDS_DIR/standards/bin/check-core.sh" .`. Change only the pin and its error message:
 
 ```bash
-STD_TAG="std-v0.4.0"
-echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.0 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
+STD_TAG="std-v0.4.1"
+echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.1 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
 ```
 
 The gate needs `bun` on the PATH. The core fails with an install hint when it is missing.
@@ -38,7 +38,7 @@ A page with only one key fails `type` or `audience`. Add `generated: true` to a 
 Run this once, from the repo root, after the front matter is in place:
 
 ```bash
-STANDARDS_DIR="$(bash ../.github/standards/bin/ensure-tag.sh std-v0.4.0)"
+STANDARDS_DIR="$(bash ../.github/standards/bin/ensure-tag.sh std-v0.4.1)"
 bun "$STANDARDS_DIR/standards/bin/docs-gate.ts" . --write-baseline
 ```
 
