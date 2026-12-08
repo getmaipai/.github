@@ -3,7 +3,7 @@
 #
 # Pinned by every getmaipai repo's scripts/check.sh (called after the repo's
 # own build/lint/test steps). Runs the checks that are the same everywhere:
-# gitleaks, the PII wordlist scan, the prose lint, engine ports, the licence check, and the architect rulebook lint.
+# gitleaks, the PII wordlist scan, the prose lint, engine ports, the licence check, the architect rulebook lint, and the docs gate.
 # Every category runs even if an earlier one fails, so one commit shows
 # every problem at once; the exit code is non-zero if any category failed.
 #
@@ -46,6 +46,14 @@ bash "$HERE/licence-check.sh" "$REPO_ROOT" || STATUS=1
 
 echo "== standards: architect rulebook"
 bash "$HERE/architect-check.sh" "$REPO_ROOT" || STATUS=1
+
+echo "== standards: docs gate"
+if command -v bun >/dev/null 2>&1; then
+  bun "$HERE/docs-gate.ts" "$REPO_ROOT" || STATUS=1
+else
+  echo "bun is not installed; the docs gate needs it (brew install oven-sh/bun/bun)"
+  STATUS=1
+fi
 
 if [ "$STATUS" -eq 0 ]; then
   echo "== standards core passed (std-v$STD_VERSION)"

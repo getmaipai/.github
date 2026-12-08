@@ -5,12 +5,12 @@ repo pins by tag and calls from its own `scripts/check.sh`. The prose half
 (what the rules say and why) lives in [`../CLAUDE.md`](../CLAUDE.md) and the
 `docs/` tree beside it; this package is what actually runs.
 
-Current version: **std-v0.3.1** (see [`VERSION`](VERSION)).
+Current version: **std-v0.4.0** (see [`VERSION`](VERSION)).
 
 ## What v0.1 shipped
 
 - `bin/check-core.sh`: the shared `check.sh` core. Runs gitleaks, the PII
-  wordlist scan, the prose lint, the engine-port check, and the licence check, in that order, and
+  wordlist scan, the prose lint, the engine-port check, the licence check, the architect rulebook lint and the docs gate, in that order, and
   exits non-zero on the first category that fails (each check still runs and
   reports, so one commit shows every problem at once).
 - `bin/pii-scan.sh`: word-boundary scan of tracked files and the working tree
@@ -78,6 +78,12 @@ second copy of its rules here.
 - `bin/ensure-tag.sh` and the pin block resolve the standards tag through a
   per-tag worktree, so consumers run the exact immutable release they pin.
 
+## What v0.4 added
+
+- `bin/docs-gate.ts`: the docs gate, run by `check-core.sh` (so by `scripts/check.sh --docs`). It runs the doc-standard publish gate on every page under `docs/` and on the root `README.md`: page type and audience, summary first, length, headings, links, voice, the user-page rules, the README limits and closing blocks, and a ban on star buttons in site sources. A file under `docs/` with no `type:` or `audience:` front matter is a log or plan and is never gated or published. Debt sits in `docs/.docs-gate-baseline.json` and only shrinks. Adoption steps: [docs/dev/docs-gate-adoption.md](../docs/dev/docs-gate-adoption.md). Tests: `tests/ts/docsGate.test.ts`.
+- `bun bin/docs-gate.ts --publishable <file>` is what a site sync calls to refuse a file with no front matter.
+- The canonical README closing blocks live in [docs/README-BLOCKS.md](../docs/README-BLOCKS.md); the gate reads that file.
+
 ## Unreleased (next tag)
 
 - `bin/gate-lock.sh`: the machine-wide full-gate mutex (org `docs/VERIFICATION.md` >
@@ -104,9 +110,9 @@ steps first, then calls the core:
 
 ```bash
 STANDARDS_REPO="${MAIPAI_STANDARDS_DIR:-../.github}"
-STD_TAG="std-v0.3.0"
+STD_TAG="std-v0.4.0"
 if [ ! -x "$STANDARDS_REPO/standards/bin/ensure-tag.sh" ]; then
-  echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.3.0 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
+  echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.0 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
   exit 1
 fi
 STANDARDS_DIR="$(bash "$STANDARDS_REPO/standards/bin/ensure-tag.sh" "$STD_TAG")"

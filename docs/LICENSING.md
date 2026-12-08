@@ -11,7 +11,8 @@ release time, or when adding a dependency and its license is in doubt.
   required attributions. The release skill checks NOTICE against dependency
   changes since the last tag; new components with attribution requirements
   get added before the release cuts.
-- READMEs state the license in one line at the bottom, linking to LICENSE.
+- **Documentation is licensed the same as the code** (AGPL-3.0, Jesse's decision, 2026-12-08). One LICENSE covers both.
+- READMEs state the license in one line at the bottom, linking to LICENSE: "Code and documentation are licensed under AGPL-3.0." (the canonical text is in [README-BLOCKS.md](README-BLOCKS.md)).
 - Never vendor code whose license is incompatible with AGPL-3.0; when in
   doubt, flag it to Jesse before adding the dependency.
 - **Copyright stays 100% with Jesse (dual-licensing and sale stay possible):**

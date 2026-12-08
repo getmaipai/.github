@@ -8,7 +8,17 @@ assets) changes with ordinary commits and isn't separately versioned.
 
 ## [Unreleased]
 
-Nothing since std-v0.2.0.
+Nothing since std-v0.4.0.
+
+## [std-v0.4.0] - 2026-12-08
+
+### Added
+- The docs gate (`standards/bin/docs-gate.ts`), wired into `check-core.sh`: page type and audience front matter, summary first, length caps, heading, link and voice rules, the user-page rules, README limits and closing blocks, and a ban on star buttons in site sources. A file under `docs/` with no front matter is a log and is never gated or published.
+- A per-repo baseline, `docs/.docs-gate-baseline.json`, that only shrinks.
+- `docs/README-BLOCKS.md`: the canonical closing blocks for every README.
+
+### Changed
+- A repo adopts the gate by bumping `STD_TAG` to `std-v0.4.0` in `scripts/check.sh`; see `docs/dev/docs-gate-adoption.md`.
 
 ## [std-v0.2.0] - 2026-09-04
 

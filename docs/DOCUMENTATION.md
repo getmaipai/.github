@@ -82,10 +82,27 @@ re-taken; it is never embedded, posted, or described as if it were right.
 ## READMEs
 
 Every repo follows the README skeleton in [docs/STYLE.md](docs/STYLE.md):
-logo + one-line promise, user-voice pitch, generated screenshot strip, Get
-started link, the three doc links (User / Developer / API), license line.
+logo + one-line promise, a row of links (Documentation, Install, Releases, Sponsor),
+user-voice pitch, Get started link, and the five closing blocks (documentation links,
+how it was built, sponsor, legal notice, licence line) copied from
+[README-BLOCKS.md](README-BLOCKS.md). The docs gate checks the limits and the blocks.
 READMEs are user-tier writing: the dad test applies, and the AI writing
 standards above apply everywhere.
+
+## One standard and one gate
+
+Load the `doc-standard` skill before writing, editing or publishing any doc. It sets page type,
+audience, summary first, length, headings, links and decision records. Every page under `docs/`
+that is published declares `type:` and `audience:` in front matter; a file without them is a log
+and is never published. `scripts/check.sh --docs` runs the docs gate from the standards core, and a
+repo lists its existing debt in `docs/.docs-gate-baseline.json`. Details and the rule ids are in
+[STYLE.md](STYLE.md); adoption steps are in [dev/docs-gate-adoption.md](dev/docs-gate-adoption.md).
+
+## Every product docs site has an About page
+
+The About page (user audience, like https://jessewebdotcom.github.io/paddy/) says what AI did in the
+product, how the work is checked (the facts come from [VERIFICATION.md](VERIFICATION.md): tests, the
+gate, scans before release), and who is responsible for it. A product site without one is incomplete.
 
 ## Writing style: intro
 

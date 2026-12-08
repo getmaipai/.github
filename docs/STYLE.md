@@ -4,6 +4,26 @@ Three tiers, three audiences, one voice per tier. Claude writes all prose;
 Jesse edits and directs. Docs change in the same commit as the code they
 describe.
 
+## One standard, one gate
+
+The structure rules for every page live in the `doc-standard` skill (`~/.claude/skills/doc-standard/SKILL.md`): page type, audience, a summary first, length caps, headings, links, decision records, and what may be published. This file keeps the MaiPai voice and tiers. The docs gate (`standards/bin/docs-gate.ts`, run by `scripts/check.sh --docs`) checks the rules a machine can check.
+
+A file under `docs/` is a published page only if its front matter has both of these keys:
+
+```yaml
+---
+title: "Roll back an engine"
+type: how-to          # tutorial, how-to, reference, explanation or decision
+audience: user        # user or developer
+---
+```
+
+A file with no `type:` or `audience:` front matter is a log, plan, report or bench note. The gate never checks it and a site sync must refuse to publish it (`bun standards/bin/docs-gate.ts --publishable <file>`). A generated page adds `generated: true`, which exempts it from the summary and length rules.
+
+What the gate checks, by rule id: `type`, `audience`, `one-h1`, `summary-missing`, `summary-long` (over 60 words), `length` (developer over 800 words; reference exempt), `user-length` (user over 900 words; reference exempt), `heading-skip`, `link-text`, `link-duplicate` (the same text to two different pages), `link-dead`, `em-dash`, `emoji`, `filler-word`, `user-jargon` (a setting key or internal ticket ID in prose), `user-wording` (the Apple word list) and `user-exclaim`. It also checks each repo's root `README.md` against the README limits below, and fails a site source that holds a star button or a stargazer lookup (`site-stars`).
+
+**The baseline.** Existing debt is listed in `docs/.docs-gate-baseline.json`, a map from file path to the rule ids it still breaks. A new violation fails the check. A baselined one prints a count. A baseline entry that no longer applies fails the check, so the file only shrinks. Write the first baseline once with `bun standards/bin/docs-gate.ts <repo> --write-baseline`; never rewrite it to hide a new violation. Steps: [docs/dev/docs-gate-adoption.md](dev/docs-gate-adoption.md).
+
 ## Tier 1: `user/` (the dad test)
 
 Audience: a busy parent with basic tech knowledge, easily scared off by
@@ -91,7 +111,7 @@ Skeleton, in order:
 1. Logo (theme-aware picture element) + one-line identity as an `h3`:
    category plus differentiator ("A private, self-hosted AI hub for
    families.").
-2. One row of plain text links: Documentation · Install · Releases.
+2. One row of plain text links: Documentation · Install · Releases · Sponsor.
 3. The canonical pitch paragraph (verbatim from brand/COPY.md) plus the
    privacy promise stated as fact, not slogan.
 4. Features: one-line bullets, bold keyword only, no adjectives like
@@ -101,19 +121,27 @@ Skeleton, in order:
    or two real gotchas (backups) as a short warning block.
 6. Status: honest maturity note ("pre-1.0, runs our own household daily,
    expect rough edges").
-7. Documentation links (user / developer / API), issues pointer.
-8. How it was built: one or two plain sentences saying AI helped build the
-   product and that all code is tested and scanned before release. No AI
-   names, no model-use talk (the install wizard covers models).
-9. The standard disclaimer block (docs/TRADEMARKS.md's wording, word for
-   word across repos), collapsed in a `<details>` titled "Legal notice".
-   For a product with an AI feature the AI-outputs paragraph (docs/SAFETY.md)
-   shows in the install wizard, not in the README.
-10. The licence line, last.
+7. Closing blocks, in this order, with the same wording in every repo.
+   The exact text is in [README-BLOCKS.md](README-BLOCKS.md); copy it, do
+   not rewrite it, and the gate checks each block is present, in order, and
+   matches:
+   1. Documentation links (user / developer / API) and an issues pointer.
+   2. How it was built: one or two plain sentences saying AI helped build
+      the product and that all code is tested and scanned before release.
+      No AI names, no model-use talk (the install wizard covers models).
+   3. Sponsor: one plain sentence on what sponsorship pays for, and the link
+      (org repos: https://github.com/sponsors/getmaipai). No banner, badge
+      or image.
+   4. The standard disclaimer (docs/TRADEMARKS.md's wording, word for word
+      across repos), collapsed in a `<details>` titled "Legal notice". For a
+      product with an AI feature the AI-outputs paragraph (docs/SAFETY.md)
+      shows in the install wizard, not in the README.
+   5. The licence line, last: "Code and documentation are licensed under
+      AGPL-3.0." (docs/LICENSING.md).
 
 Hard limits (the calm budget):
 
-- **Total: about 100 to 150 lines**, user-facing content in the first 60.
+- **Total: about 100 to 150 lines**, user-facing content in the first 60. The gate fails past 160 (`readme-length`).
 - **Images: at most 2** (the logo plus optionally ONE composed hero
   screenshot). Screenshot galleries live on the docs site, never in the
   README.
@@ -121,9 +149,18 @@ Hard limits (the calm budget):
   Marketing badges ("Private", "Blazing fast") are banned; zero badges is
   fine.
 - **No emoji in headings.** No self-praise headings ("Why is this so
-  awesome?"). No star-history charts.
+  awesome?"). No star-history charts (`readme-stars`).
 - If a section runs longer than its docs page would, move it to docs and
   leave one sentence.
+
+## Docs and product sites (GitHub Pages)
+
+Every product docs site shares one chrome standard:
+
+- A visible **Sponsor** link and a **View on GitHub** link back to the repo.
+- **No star counts, star buttons or star-history anywhere.** A site source that holds a stargazer lookup or a star button fails the docs gate (`site-stars`).
+- An **About** page (user audience) that says what AI did, how the work is checked (the facts are in [VERIFICATION.md](VERIFICATION.md)) and who is responsible. Paddy's About page is the model: https://jessewebdotcom.github.io/paddy/
+- The sync script that copies markdown to the site refuses any file with no `type:` and `audience:` front matter.
 
 ## Error messages (owner's rule, 2026-10-09)
 
