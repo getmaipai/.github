@@ -8,8 +8,11 @@ import { join } from "node:path";
 
 const GATE_LOCK = join(import.meta.dir, "..", "..", "bin", "gate-lock.sh");
 const scratch = () => mkdtempSync(join(tmpdir(), "heavy-run-test-"));
+// wt.sh check runs this suite inside a heavy run, which sets GATE_HEAVY_HELD. A nested heavy run just runs
+// (gate-lock.sh), so an inherited marker would turn every guard test into a pass-through: drop it from the child env.
+const { GATE_HEAVY_HELD: _held, ...cleanEnv } = process.env;
 const base = (state: string, extra: Record<string, string> = {}) => ({
-  ...process.env, XDG_STATE_HOME: state, GATE_HEAVY_POLL_SECONDS: "0.2", GATE_HEAVY_SAMPLE_SECONDS: "0.2", GATE_HEAVY_NOTE_SECONDS: "1",
+  ...cleanEnv, XDG_STATE_HOME: state, GATE_HEAVY_POLL_SECONDS: "0.2", GATE_HEAVY_SAMPLE_SECONDS: "0.2", GATE_HEAVY_NOTE_SECONDS: "1",
   GATE_HEAVY_LOAD_CMD: "echo 1", GATE_HEAVY_FREE_CMD: "echo 80", GATE_HEAVY_TASKPOLICY: "-", ...extra,
 }) as Record<string, string>;
 const heavy = (state: string, label: string, cmd: string[], extra: Record<string, string> = {}, flags: string[] = []) =>
@@ -183,5 +186,16 @@ describe("reap (RELIABILITY-PREVENT-09)", () => {
     const state = scratch(); const file = slot(state, await deadPid(), await deadPid());
     await reap(state, [process.pid]);
     expect(existsSync(file)).toBe(false);
+  });
+});
+
+describe("run inside another heavy run", () => {
+  test("a held-run marker in the parent env does not turn the guard tests into pass-throughs", () => {
+    const r = Bun.spawnSync(["bun", "test", import.meta.path, "-t", "a busy computer holds the run back"], {
+      env: { ...process.env, GATE_HEAVY_HELD: "1" }, stdout: "pipe", stderr: "pipe",
+    });
+    // "1 pass" guards against the filter matching nothing (a renamed test), which bun reports as success.
+    expect(r.stderr.toString() + r.stdout.toString()).toContain("1 pass");
+    expect(r.exitCode).toBe(0);
   });
 });
