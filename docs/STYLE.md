@@ -111,7 +111,7 @@ Skeleton, in order:
 1. Logo (theme-aware picture element) + one-line identity as an `h3`:
    category plus differentiator ("A private, self-hosted AI hub for
    families.").
-2. One row of plain text links: Documentation · Install · Releases · Sponsor.
+2. One row of plain text links: Documentation · Install · Releases · Sponsor. **Only when the product has a try-it demo** (a playground, simulator or live demo), the row reads Documentation · Try it · Install · Releases · Sponsor, with Try it second, and a short "Try it" block sits high in the README (after the pitch, before Features): one or two sentences and a link to a user how-to page that says how to start the demo. If the demo does not run in a browser yet, say so in one honest status line ("Try it is a download for now; a browser version is planned"), never imply a live link. A product with no demo has no Try it link and no block. The docs gate does not check this yet, because no repo declares a demo in a fixed place.
 3. The canonical pitch paragraph (verbatim from brand/COPY.md) plus the
    privacy promise stated as fact, not slogan.
 4. Features: one-line bullets, bold keyword only, no adjectives like
@@ -158,6 +158,7 @@ Hard limits (the calm budget):
 Every product docs site shares one chrome standard:
 
 - A **picture on the home page**: `docs/index.md`, when a repo has it, carries at least one image with alt text that says what it shows (`readme-image`, the same rule as the README). Real screenshots and photos only, never the real family.
+- When the product has a try-it demo, the same **Try it** link in the site nav and the hero, pointing at the same user how-to page as the README.
 - A visible **Sponsor** link and a **View on GitHub** link back to the repo.
 - **No star counts, star buttons or star-history anywhere.** A site source that holds a stargazer lookup or a star button fails the docs gate (`site-stars`).
 - An **About** page (user audience) that says what AI did, how the work is checked (the facts are in [VERIFICATION.md](VERIFICATION.md)) and who is responsible. Paddy's About page is the model: https://jessewebdotcom.github.io/paddy/

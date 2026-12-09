@@ -82,7 +82,7 @@ re-taken; it is never embedded, posted, or described as if it were right.
 ## READMEs
 
 Every repo follows the README skeleton in [docs/STYLE.md](docs/STYLE.md):
-logo + one-line promise, a row of links (Documentation, Install, Releases, Sponsor),
+logo + one-line promise, a row of links (Documentation, Install, Releases, Sponsor; Try it goes second when the product has a demo, with a short "Try it" block high on the page and the same link in the site nav and hero),
 user-voice pitch, Get started link, and the five closing blocks (documentation links,
 how it was built, sponsor, legal notice, licence line) copied from
 [README-BLOCKS.md](README-BLOCKS.md). The docs gate checks the limits, the blocks and that the README has at least one real picture with alt text (`readme-image`; `docs/index.md`, the docs home page, is held to the same rule).
