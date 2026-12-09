@@ -5,7 +5,7 @@ repo pins by tag and calls from its own `scripts/check.sh`. The prose half
 (what the rules say and why) lives in [`../CLAUDE.md`](../CLAUDE.md) and the
 `docs/` tree beside it; this package is what actually runs.
 
-Current version: **std-v0.4.1** (see [`VERSION`](VERSION)).
+Current version: **std-v0.4.2** (see [`VERSION`](VERSION)).
 
 ## What v0.1 shipped
 

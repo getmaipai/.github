@@ -2,6 +2,8 @@
 
 The five blocks that close every `getmaipai` README, in this order. Copy them; do not rewrite them. The docs gate (`standards/bin/docs-gate.ts`) reads this file: it checks each block is present, in order, and matches. `{Name}` stands for the product name, `{Licence}` for the licence name and `{Sponsor}` for the GitHub sponsors account.
 
+The picture is not a closing block but is checked with them: the README needs at least one image with non-empty alt text that is not a badge (`readme-image`). The same rule applies to `docs/index.md`, the docs home page, when a repo has one.
+
 The skeleton above them is in [STYLE.md](STYLE.md). The licence rule is in [LICENSING.md](LICENSING.md) and the disclaimer's source is [TRADEMARKS.md](TRADEMARKS.md).
 
 ### documentation

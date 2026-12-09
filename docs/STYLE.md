@@ -142,8 +142,8 @@ Skeleton, in order:
 Hard limits (the calm budget):
 
 - **Total: about 100 to 150 lines**, user-facing content in the first 60. The gate fails past 160 (`readme-length`).
-- **Images: at most 2** (the logo plus optionally ONE composed hero
-  screenshot). Screenshot galleries live on the docs site, never in the
+- **Images: at least 1 and at most 2** (the logo plus optionally ONE composed hero
+  screenshot). At least one must be a real picture with alt text that says what it shows (a screenshot, a photo of the device or a diagram), not a badge; the gate fails a README without one (`readme-image`). Screenshot galleries live on the docs site, never in the
   README.
 - **Badges: 4 or fewer, informational only** (license, release, chat).
   Marketing badges ("Private", "Blazing fast") are banned; zero badges is
@@ -157,6 +157,7 @@ Hard limits (the calm budget):
 
 Every product docs site shares one chrome standard:
 
+- A **picture on the home page**: `docs/index.md`, when a repo has it, carries at least one image with alt text that says what it shows (`readme-image`, the same rule as the README). Real screenshots and photos only, never the real family.
 - A visible **Sponsor** link and a **View on GitHub** link back to the repo.
 - **No star counts, star buttons or star-history anywhere.** A site source that holds a stargazer lookup or a star button fails the docs gate (`site-stars`).
 - An **About** page (user audience) that says what AI did, how the work is checked (the facts are in [VERIFICATION.md](VERIFICATION.md)) and who is responsible. Paddy's About page is the model: https://jessewebdotcom.github.io/paddy/

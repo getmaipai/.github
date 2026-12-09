@@ -8,7 +8,12 @@ assets) changes with ordinary commits and isn't separately versioned.
 
 ## [Unreleased]
 
-Nothing since std-v0.4.1.
+Nothing since std-v0.4.2.
+
+## [std-v0.4.2] - 2026-12-09
+
+### Added
+- Docs gate rule `readme-image`: a `README.md`, and a `docs/index.md` when the repo has one, must carry at least one image with non-empty alt text (a badge does not count). Baseline entries work as for the other rules.
 
 ## [std-v0.4.1] - 2026-12-08
 

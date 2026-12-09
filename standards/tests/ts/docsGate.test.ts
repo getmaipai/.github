@@ -72,13 +72,22 @@ describe('one test per rule id', () => {
 
 describe('README rules', () => {
   const blocks = (name = 'MaiPai Stack') => `## Documentation\n\n- [User docs](docs/u.md)\n\n## How it was built\n\n${name} was built with the help of AI. All code is tested and scanned before release.\n\n## Sponsor\n\nMaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/getmaipai).\n\n<details>\n<summary>Legal notice</summary>\n\nMaiPai is open-source software for personal, self-hosted, non-commercial use by you and your household. It is not affiliated with, endorsed by, or sponsored by any platform it can connect to. All product names and trademarks belong to their respective owners. You are responsible for complying with the terms and laws that apply to you and the services you access.\n\n</details>\n\nCode and documentation are licensed under [AGPL-3.0](LICENSE).\n`;
-  const head = '### A private AI.\n\n[Documentation](docs/u.md) · [Install](docs/u.md#install) · [Releases](https://example.com/r) · [Sponsor](https://github.com/sponsors/getmaipai)\n\nA short pitch.\n\n';
+  const head = '### A private AI.\n\n[Documentation](docs/u.md) · [Install](docs/u.md#install) · [Releases](https://example.com/r) · [Sponsor](https://github.com/sponsors/getmaipai)\n\nA short pitch.\n\n![The home screen with three rooms listed](docs/images/home.png)\n\n';
   const readme = (mid = '', tail = blocks()) => head + mid + tail;
-  const r = (text: string) => rulesOf({ 'README.md': text, 'docs/u.md': 'x', LICENSE: 'x' }, 'README.md');
+  const r = (text: string) => rulesOf({ 'README.md': text, 'docs/u.md': 'x', 'docs/images/home.png': 'x', LICENSE: 'x' }, 'README.md');
 
   test('a model README passes', () => expect(r(readme())).toEqual([]));
   test('readme-length', () => expect(r(readme('\n' + 'line\n\n'.repeat(90)))).toContain('readme-length'));
-  test('readme-images', () => expect(r(readme('![a](a.png)\n![b](b.png)\n![c](c.png)\n'))).toContain('readme-images'));
+  test('readme-image: no picture at all', () => expect(r(readme().replace(/!\[[^\n]*\n/, ''))).toContain('readme-image'));
+  test('readme-image: an image with empty alt does not count', () => expect(r(readme().replace('![The home screen with three rooms listed]', '![]'))).toContain('readme-image'));
+  test('readme-image: a badge alone does not count', () => expect(r(readme().replace(/!\[[^\n]*\n/, '![Build](https://img.shields.io/x)\n'))).toContain('readme-image'));
+  test('readme-image: an HTML img with alt, or a picture element, counts', () => {
+    expect(r(readme().replace(/!\[[^\n]*\n/, '<img src="docs/images/home.png" alt="The home screen" width="600">\n'))).not.toContain('readme-image');
+    expect(r(readme().replace(/!\[[^\n]*\n/, '<picture><source srcset="d.png"><img src="l.png" alt="Dashboard"></picture>\n'))).not.toContain('readme-image');
+  });
+  test('readme-image: an HTML img without alt does not count', () => expect(r(readme().replace(/!\[[^\n]*\n/, '<img src="docs/images/home.png">\n'))).toContain('readme-image'));
+  test('readme-image: an image inside a code fence does not count', () => expect(r(readme().replace(/!\[[^\n]*\n/, '```\n![x](y.png)\n```\n'))).toContain('readme-image'));
+  test('readme-images',  () => expect(r(readme('![a](a.png)\n![b](b.png)\n![c](c.png)\n'))).toContain('readme-images'));
   test('readme-badges', () => expect(r(readme('![a](https://img.shields.io/1)\n![b](https://img.shields.io/2)\n![c](https://img.shields.io/3)\n![d](https://img.shields.io/4)\n![e](https://img.shields.io/5)\n'))).toContain('readme-badges'));
   test('readme-stars', () => expect(r(readme('[![Stars](https://api.star-history.com/svg?repos=x/y)](https://star-history.com)\n'))).toContain('readme-stars'));
   test('readme-links (no Sponsor in the link row)', () => expect(r(readme().replace(' · [Sponsor](https://github.com/sponsors/getmaipai)', ''))).toContain('readme-links'));
@@ -92,6 +101,18 @@ describe('README rules', () => {
   test('readme-blocks: the licence line is not last', () => expect(r(readme('', blocks() + '\nExtra line.\n'))).toContain('readme-blocks'));
   test('em-dash and links apply to a README', () => expect(r(readme('A — B and [here](x)\n'))).toEqual(expect.arrayContaining(['em-dash', 'link-text'])));
   test('user rules do not apply to a README', () => expect(r(readme('Just click on it and we enable it!\n'))).not.toContain('user-wording'));
+});
+
+describe('readme-image on the docs home page', () => {
+  const home = (extra: string) => `# Docs\n\nWelcome to the docs.\n${extra}`;
+  const ids = (files: Record<string, string>) => rulesOf(files, 'docs/index.md');
+  test('docs/index.md with no picture fails, even without front matter', () => expect(ids({ 'docs/index.md': home('') })).toContain('readme-image'));
+  test('docs/index.md with a described picture passes', () => expect(ids({ 'docs/index.md': home('\n![The dashboard with one room open](images/dash.png)\n'), 'docs/images/dash.png': 'x' })).not.toContain('readme-image'));
+  test('a repo with no docs/index.md is not checked for a home page', () => expect(evaluate(repo({ 'docs/p.md': good() }), CORE)['docs/index.md']).toBeUndefined());
+  test('a baselined docs/index.md passes the CLI', () => {
+    const root = repo({ 'docs/index.md': home(''), 'docs/.docs-gate-baseline.json': JSON.stringify({ 'docs/index.md': ['readme-image'] }) });
+    expect(Bun.spawnSync(['bun', GATE, root]).exitCode).toBe(0);
+  });
 });
 
 describe('site-stars', () => {

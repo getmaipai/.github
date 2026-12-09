@@ -24,7 +24,7 @@ export const RULES = [
   'link-duplicate', 'link-dead', 'em-dash', 'emoji', 'filler-word', 'user-length', 'user-jargon', 'user-wording',
   'user-exclaim',
   // README and site rules (docs/STYLE.md)
-  'readme-length', 'readme-images', 'readme-badges', 'readme-stars', 'readme-links', 'readme-blocks', 'site-stars',
+  'readme-length', 'readme-image', 'readme-images', 'readme-badges', 'readme-stars', 'readme-links', 'readme-blocks', 'site-stars',
 ] as const;
 
 export const BASELINE_PATH = 'docs/.docs-gate-baseline.json';
@@ -208,8 +208,23 @@ export function checkPage(page: Page, ctx: Ctx): string[] {
   return [...new Set(out)];
 }
 
+/** True when the text carries a real picture: a markdown or HTML image with non-empty alt text that is not a badge. */
+export function hasImage(text: string): boolean {
+  const t = text.replace(/```[\s\S]*?```/g, '');
+  const BADGE = /shields\.io|badgen|badge/i;
+  for (const m of t.matchAll(/!\[([^\]]*)\](\([^)]*\)|\[[^\]]*\])/g)) {
+    if (m[1].trim() && !BADGE.test(m[2])) return true;
+  }
+  for (const m of t.matchAll(/<img\b[^>]*>/gi)) {
+    const alt = /\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(m[0]);
+    if ((alt?.[1] ?? alt?.[2] ?? '').trim() && !BADGE.test(m[0])) return true;
+  }
+  return false;
+}
+
 function checkReadme(body: string, ctx: Ctx): string[] {
   const out: string[] = [];
+  if (!hasImage(body)) out.push('readme-image');
   const lineCount = body.replace(/\s+$/, '').split('\n').length;
   if (lineCount > README_LINES) out.push('readme-length');
 
@@ -280,6 +295,13 @@ export function evaluate(root: string, coreRoot: string): Record<string, string[
   for (const page of collect(root)) {
     const found = checkPage(page, ctx);
     if (found.length) all[page.path] = found;
+  }
+  // The docs home page (docs/index.md, the file the docs site treats as its landing page) needs a picture too,
+  // whether or not it has front matter.
+  for (const f of listFiles(root)) {
+    if (!/^docs\/index\.mdx?$/.test(f)) continue;
+    if (hasImage(splitFrontMatter(readFileSync(resolve(root, f), 'utf8')).body)) continue;
+    all[f] = [...new Set([...(all[f] ?? []), 'readme-image'])];
   }
   for (const f of findSiteStars(root, listFiles(root))) all[f] = [...(all[f] ?? []), 'site-stars'];
   return all;
