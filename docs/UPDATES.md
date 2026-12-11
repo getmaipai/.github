@@ -1,3 +1,9 @@
+---
+title: "Updates, notifications of updates, and install"
+type: reference
+audience: developer
+---
+
 # Updates, notifications of updates, and install
 
 Everything that can be updated appears in one place, updates itself where

@@ -1,3 +1,9 @@
+---
+title: "Releases, security and third-party code"
+type: reference
+audience: developer
+---
+
 # Releases, security and third-party code
 
 Dev tier. Full text of the release, security, compatibility and third-party code rules. The `release` skill runs the ceremony. Load before cutting a release, adding or copying a dependency, changing CI, or changing a hub API.

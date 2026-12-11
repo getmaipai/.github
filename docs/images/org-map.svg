@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="How the MaiPai repos fit together">
+<rect width="760" height="360" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<g font-family="system-ui, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle">
+<text x="380" y="30" font-size="16" font-weight="600">How the MaiPai repos fit together</text>
+<g fill="#eef6ff" stroke="#3b82f6"><rect x="30" y="60" width="200" height="56" rx="8"/><rect x="280" y="60" width="200" height="56" rx="8"/><rect x="530" y="60" width="200" height="56" rx="8"/></g>
+<text x="130" y="85">Go</text><text x="130" y="104" font-size="12">Apple TV and iPhone client</text>
+<text x="380" y="85">Bot</text><text x="380" y="104" font-size="12">robot companion</text>
+<text x="630" y="85">Catalog</text><text x="630" y="104" font-size="12">signed package catalog</text>
+<g fill="#fff7e6" stroke="#f59e0b"><rect x="150" y="170" width="460" height="56" rx="8"/></g>
+<text x="380" y="195">Home</text><text x="380" y="214" font-size="12">the family AI hub and the household's master</text>
+<g fill="#ecfdf3" stroke="#16a34a"><rect x="30" y="280" width="200" height="56" rx="8"/><rect x="280" y="280" width="200" height="56" rx="8"/><rect x="530" y="280" width="200" height="56" rx="8"/></g>
+<text x="130" y="305">Stack</text><text x="130" y="324" font-size="12">engine behind Home</text>
+<text x="380" y="305">Commons</text><text x="380" y="324" font-size="12">ui, core and spec libraries</text>
+<text x="630" y="305">.github</text><text x="630" y="324" font-size="12">standards and this plugin</text>
+<g stroke="#57606a" stroke-width="1.5" fill="none"><path d="M130 116V150H300V170"/><path d="M380 116V170"/><path d="M630 116V150H460V170"/><path d="M130 280V226"/><path d="M380 280V226"/></g>
+</g>
+</svg>

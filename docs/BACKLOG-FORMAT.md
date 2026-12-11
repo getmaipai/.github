@@ -1,3 +1,9 @@
+---
+title: "Backlog and issues"
+type: reference
+audience: developer
+---
+
 # Backlog and issues
 
 Dev tier. Full text of the backlog and issue rules. Load before editing `docs/BACKLOG.md`, filing an issue, or refreshing the status dashboard.

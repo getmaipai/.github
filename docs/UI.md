@@ -1,3 +1,9 @@
+---
+title: "UI: the shell contract, the kit, patterns, responsive, PWA"
+type: reference
+audience: developer
+---
+
 # UI: the shell contract, the kit, patterns, responsive, PWA
 
 One shell, one kit, one set of patterns, rendered three ways (React on web,

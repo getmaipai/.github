@@ -1,3 +1,9 @@
+---
+title: "Services: how a MaiPai daemon runs on a person's machine"
+type: reference
+audience: developer
+---
+
 # Services: how a MaiPai daemon runs on a person's machine
 
 The layer under every product. MaiPai Stack is the first daemon built

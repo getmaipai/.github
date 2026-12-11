@@ -1,3 +1,9 @@
+---
+title: "Settings: one definition, one renderer, three disclosure levels"
+type: reference
+audience: developer
+---
+
 # Settings: one definition, one renderer, three disclosure levels
 
 Full source: platform plan section 6.6 and the settings registry

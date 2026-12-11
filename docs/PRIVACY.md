@@ -1,3 +1,9 @@
+---
+title: "Privacy architecture (the promise, kept structurally)"
+type: reference
+audience: developer
+---
+
 # Privacy architecture (the promise, kept structurally)
 
 Referenced from `CLAUDE.md`'s "Privacy architecture" section. Load this whenever a session

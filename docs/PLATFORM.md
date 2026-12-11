@@ -1,3 +1,9 @@
+---
+title: "Platform: products, principles and standards index"
+type: reference
+audience: developer
+---
+
 # Platform: products, principles and standards index
 
 Dev tier. Full text of the products framing, the eight principles, the spec-first rule, the design-ambiguity rule and the standards index. The core keeps one line each. Load before product framing, repo descriptions, applying the no-hand-built-UI rule, or a shared record change.
@@ -37,9 +43,9 @@ The libraries every product imports (`ui`, `core`, `spec`) live in
 MaiPai's promise: private, local AI that's actually yours. Nothing leaves the
 home. Every technical and product decision honors that.
 
-Product descriptions come verbatim from [brand/COPY.md](brand/COPY.md), the
+Product descriptions come verbatim from [brand/COPY.md](../brand/COPY.md), the
 single source for pitch copy (repo description fields, org profile, READMEs,
-docs). Logos come from [brand/](brand/), never redrawn. **A GitHub repo
+docs). Logos come from [brand/](../brand/), never redrawn. **A GitHub repo
 description is succinct (2026-09-20):** one sentence, at most 120
 characters, in COPY.md under the product as its "repo description"; the
 longer one-liner is for READMEs, the profile and docs, never the
@@ -164,35 +170,35 @@ reading would have answered is a round trip that did not need to happen.
 
 ## Stack
 
-See [STACK.md](STACK.md). New work uses the standard stack; a deviation needs
+See [STACK.md](../STACK.md). New work uses the standard stack; a deviation needs
 a written justification in that repo's dev docs.
 
 ## Platform standards
 
 Beyond the rules above, the platform rebuild carries its own standards docs,
-all pinned by the [`@maipai/standards`](standards/) tooling core
+all pinned by the [`@maipai/standards`](../standards/) tooling core
 (std-v0.2.0):
 
-- [docs/PACKAGES.md](docs/PACKAGES.md): package definition of done, supply
+- [docs/PACKAGES.md](PACKAGES.md): package definition of done, supply
   chain, review, the CLA.
-- [docs/UI.md](docs/UI.md): the shell contract, the kit, patterns,
+- [docs/UI.md](UI.md): the shell contract, the kit, patterns,
   responsive rules, PWA, tabs, icons.
-- [docs/SETTINGS.md](docs/SETTINGS.md): the settings standard (one
+- [docs/SETTINGS.md](SETTINGS.md): the settings standard (one
   definition, the generic renderer, three disclosure levels).
-- [docs/ENGINEERING.md](docs/ENGINEERING.md): tokens, accessibility, copy,
+- [docs/ENGINEERING.md](ENGINEERING.md): tokens, accessibility, copy,
   i18n, logging, tracing, errors, performance budgets, privacy, security,
   kid-safe, licensing, versioning, naming, every standard a package
   inherits.
-- [docs/STYLE.md](docs/STYLE.md): documentation and screenshot standards
+- [docs/STYLE.md](STYLE.md): documentation and screenshot standards
   (extended for the platform's screenshot pipeline and build-doc format).
-- [docs/UPDATES.md](docs/UPDATES.md): updates, notifications of updates, and
+- [docs/UPDATES.md](UPDATES.md): updates, notifications of updates, and
   install.
-- [docs/BACKUPS.md](docs/BACKUPS.md): backups, integrated and scheduled.
-- [docs/NOTIFICATIONS.md](docs/NOTIFICATIONS.md): the notification system.
-- [docs/SERVICES.md](docs/SERVICES.md): how a daemon runs on a person's
+- [docs/BACKUPS.md](BACKUPS.md): backups, integrated and scheduled.
+- [docs/NOTIFICATIONS.md](NOTIFICATIONS.md): the notification system.
+- [docs/SERVICES.md](SERVICES.md): how a daemon runs on a person's
   machine (the three pieces, service managers per OS, the watchdog
   layers, one health list, logs, install and uninstall).
 
 A repo's own `CLAUDE.md` may add specifics; it never restates or weakens a
 platform standard. `@maipai/standards` `check.sh` core is what actually
-enforces the enforceable half (see [standards/README.md](standards/README.md)).
+enforces the enforceable half (see [standards/README.md](../standards/README.md)).

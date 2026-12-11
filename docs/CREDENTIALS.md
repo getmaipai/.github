@@ -1,3 +1,9 @@
+---
+title: "Credentials and secrets (hard rules)"
+type: reference
+audience: developer
+---
+
 # Credentials and secrets (hard rules)
 
 Referenced from `CLAUDE.md`'s "Credentials and secrets" section. Load this whenever a session

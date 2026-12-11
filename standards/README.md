@@ -110,9 +110,9 @@ steps first, then calls the core:
 
 ```bash
 STANDARDS_REPO="${MAIPAI_STANDARDS_DIR:-../.github}"
-STD_TAG="std-v0.4.1"
+STD_TAG="std-v0.4.3"
 if [ ! -x "$STANDARDS_REPO/standards/bin/ensure-tag.sh" ]; then
-  echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.1 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
+  echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.3 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
   exit 1
 fi
 STANDARDS_DIR="$(bash "$STANDARDS_REPO/standards/bin/ensure-tag.sh" "$STD_TAG")"

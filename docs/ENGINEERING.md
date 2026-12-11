@@ -1,3 +1,9 @@
+---
+title: "Engineering standards every package inherits"
+type: reference
+audience: developer
+---
+
 # Engineering standards every package inherits
 
 These bind `home` core, every `catalog` package, and the robot's equivalent

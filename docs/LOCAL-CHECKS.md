@@ -1,3 +1,9 @@
+---
+title: "Local checks on a developer machine"
+type: how-to
+audience: developer
+---
+
 # Local checks on a developer machine
 
 Dev tier. Every repo's `scripts/check.sh` ends with the standards core (`standards/bin/check-core.sh`), which needs two things on the

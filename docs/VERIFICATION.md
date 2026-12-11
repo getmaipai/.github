@@ -1,3 +1,9 @@
+---
+title: "Verification and testing"
+type: reference
+audience: developer
+---
+
 # Verification and testing
 
 Dev tier. Full definition of done and the testing standards, with the dated reasons. Hooks that enforce parts of it: `require-gate-before-commit.sh`, `mark-gate-checked.sh` (see `plugin/hooks/README.md`); `gate-lock.sh` and `check-core.sh` in `standards/bin/`. Load before gating, benching, writing tests, or claiming something is done.

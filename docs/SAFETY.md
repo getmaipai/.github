@@ -1,3 +1,9 @@
+---
+title: "Safety invariants (generation features)"
+type: reference
+audience: developer
+---
+
 # Safety invariants (generation features)
 
 Referenced from `CLAUDE.md`'s "Safety invariants (generation features)"

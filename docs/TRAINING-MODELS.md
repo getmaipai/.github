@@ -1,3 +1,9 @@
+---
+title: "Training models (wake words, and anything like them)"
+type: reference
+audience: developer
+---
+
 # Training models (wake words, and anything like them)
 
 Referenced from `CLAUDE.md`'s "Training models (wake words, and anything

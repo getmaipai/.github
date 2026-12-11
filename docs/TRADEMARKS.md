@@ -1,3 +1,9 @@
+---
+title: "Trademarks and platform references"
+type: reference
+audience: developer
+---
+
 # Trademarks and platform references
 
 Referenced from `CLAUDE.md`'s "Trademarks and platform references" section.
@@ -58,8 +64,8 @@ code, docs, UI copy, READMEs, release notes, commit messages, issues.
   not branding.
 - **Trademark and copyright symbols:** don't sprinkle them. Third-party names
   appear unmarked in running text; the README disclaimer block covers
-  attribution once. Our own marks carry no ™ for now, and never ® (that
+  attribution once. Our own marks carry no trademark symbol for now, and never the registered symbol (that
   requires an actual registration). Copyright is the "Copyright (c) <years>
-  Jesse Torres" line in each LICENSE; no per-file headers, no © elsewhere.
+  Jesse Torres" line in each LICENSE; no per-file headers, no copyright symbol elsewhere.
 - When writing anything that touches these rules and the right wording is
   unclear, flag it for Jesse instead of improvising.

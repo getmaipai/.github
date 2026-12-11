@@ -1,3 +1,9 @@
+---
+title: "The notification system"
+type: reference
+audience: developer
+---
+
 # The notification system
 
 Full source: platform plan section 2.6.

@@ -1,3 +1,9 @@
+---
+title: "Licensing"
+type: reference
+audience: developer
+---
+
 # Licensing
 
 Referenced from `CLAUDE.md`'s "Licensing" section. Load this at repo setup,

@@ -1,3 +1,9 @@
+---
+title: "README closing blocks"
+type: reference
+audience: developer
+---
+
 # README closing blocks
 
 The five blocks that close every `getmaipai` README, in this order. Copy them; do not rewrite them. The docs gate (`standards/bin/docs-gate.ts`) reads this file: it checks each block is present, in order, and matches. `{Name}` stands for the product name, `{Licence}` for the licence name and `{Sponsor}` for the GitHub sponsors account.
@@ -7,6 +13,8 @@ The picture is not a closing block but is checked with them: the README needs at
 The Try it block is conditional and sits high in the README, not among the closing blocks: use it only when the product has a demo. Text: `## Try it`, then one or two sentences saying what the demo lets you do, then a link to the user how-to page that starts it. The link row then reads Documentation · Try it · Install · Releases · Sponsor. Without a browser demo, add one plain status line saying so. The gate does not check it.
 
 The skeleton above them is in [STYLE.md](STYLE.md). The licence rule is in [LICENSING.md](LICENSING.md) and the disclaimer's source is [TRADEMARKS.md](TRADEMARKS.md).
+
+## The blocks
 
 ### documentation
 

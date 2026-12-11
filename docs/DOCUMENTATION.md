@@ -1,3 +1,9 @@
+---
+title: "Documentation, writing style and the status block"
+type: reference
+audience: developer
+---
+
 # Documentation, writing style and the status block
 
 Dev tier. Full text of the documentation rules, the AI writing standards (including the status block in full) and the README rule. Load before writing user docs, READMEs, screenshots, build guides, or a status block with several sessions.
@@ -42,7 +48,7 @@ removed the moment it ends.
 
 ## Three tiers
 
-**Three tiers**, per [docs/STYLE.md](docs/STYLE.md):
+**Three tiers**, per [docs/STYLE.md](STYLE.md):
 - `user/`: for dads with basic tech knowledge. Grade-6 reading level, no
   jargon, one action per step, screenshots over prose.
 - `dev/`: fully technical. Architecture, contributing, decisions.
@@ -81,7 +87,7 @@ re-taken; it is never embedded, posted, or described as if it were right.
 
 ## READMEs
 
-Every repo follows the README skeleton in [docs/STYLE.md](docs/STYLE.md):
+Every repo follows the README skeleton in [docs/STYLE.md](STYLE.md):
 logo + one-line promise, a row of links (Documentation, Install, Releases, Sponsor; Try it goes second when the product has a demo, with a short "Try it" block high on the page and the same link in the site nav and hero),
 user-voice pitch, Get started link, and the five closing blocks (documentation links,
 how it was built, sponsor, legal notice, licence line) copied from

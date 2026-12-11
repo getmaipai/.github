@@ -1,21 +1,14 @@
+---
+title: "Packages: definition of done, supply chain, review, CLA"
+type: reference
+audience: developer
+---
+
 # Packages: definition of done, supply chain, review, CLA
 
-Everything on the hub and robot beyond core is a package: `plugin`,
-`skill`, `app`, `companion`, `integration`, `model`, `wakeword`, `voice`,
-`theme`, and `module` (declarative kinds). One package is one directory
-with one manifest, one format for every kind. Full manifest and file
-layout in the platform plan section 5.1; this doc is the standard a
-package is held to.
-A `plugin` is a self-contained, permissioned, installable capability
-(Claude's and, as of 2026, OpenAI's own sense of the word) - deliberately
-not called a `skill`. A `skill` is a separate, real declarative kind
-(shipped 2026-09-05, `home`'s own dev docs: "The real skill kind,
-shipped"): plain instructions only, a `SKILL.md`-shaped file compatible
-with Claude's own Skill format, no independent permissions and no
-recipe of its own - composed into a chat model's system prompt when
-relevant, never executed standalone. Safely user-authorable end to end,
-since there is nothing in it to review for permissions or network
-access.
+Everything on the hub and robot beyond core is a package: one directory, one manifest, one format for every kind. This doc is the standard a package is held to. Full manifest and file layout: platform plan section 5.1.
+
+The kinds are `plugin`, `skill`, `app`, `companion`, `integration`, `model`, `wakeword`, `voice`, `theme`, and `module` (declarative kinds).
 
 A third primitive, `command`, is deliberately **not** in the declarative-
 kind list above: it is household-authored at runtime through a settings

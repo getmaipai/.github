@@ -1,3 +1,9 @@
+---
+title: "The architect gate"
+type: reference
+audience: developer
+---
+
 # The architect gate
 
 Dev tier. ARCH-GATE-01, owner-approved 2026-10-02.

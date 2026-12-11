@@ -1,3 +1,9 @@
+---
+title: "Backups: integrated, scheduled, secure, on every platform"
+type: reference
+audience: developer
+---
+
 # Backups: integrated, scheduled, secure, on every platform
 
 Full source: platform plan section 2.5.

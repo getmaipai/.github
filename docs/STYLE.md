@@ -1,3 +1,9 @@
+---
+title: "MaiPai documentation style guide"
+type: reference
+audience: developer
+---
+
 # MaiPai documentation style guide
 
 Three tiers, three audiences, one voice per tier. Claude writes all prose;

@@ -1,3 +1,9 @@
+---
+title: "Third-party services: we are the user (hard rules)"
+type: reference
+audience: developer
+---
+
 # Third-party services: we are the user (hard rules)
 
 Referenced from `CLAUDE.md`'s "Third-party services: we are the user"

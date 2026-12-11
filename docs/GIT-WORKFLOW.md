@@ -1,3 +1,9 @@
+---
+title: "Git workflow and code review"
+type: reference
+audience: developer
+---
+
 # Git workflow and code review
 
 Dev tier. Full text of the git rules, with the dated reasons. Hooks that enforce parts of it are described in `plugin/hooks/README.md`. Load before staging in a shared checkout, running a review, or when a hook denies a git command.

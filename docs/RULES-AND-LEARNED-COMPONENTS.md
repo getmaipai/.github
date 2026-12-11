@@ -1,3 +1,9 @@
+---
+title: "Rules, word lists and learned components (2026-09-16)"
+type: reference
+audience: developer
+---
+
 # Rules, word lists and learned components (2026-09-16)
 
 Referenced from `CLAUDE.md`'s "Rules, word lists and learned components
