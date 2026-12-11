@@ -13,7 +13,7 @@
 Private, local AI on your own hardware, for just you or your whole household. Nothing goes to the cloud.
 </p>
 
-<p align="center"><a href="https://getmaipai.github.io/">Documentation</a> · <a href="https://github.com/getmaipai/home/releases">Releases</a> · <a href="https://github.com/sponsors/getmaipai">Sponsor</a></p>
+<p align="center"><a href="https://getmaipai.github.io/">Documentation</a> · <a href="https://github.com/getmaipai/home/releases">Releases</a> · <a href="https://github.com/sponsors/JesseWebDotCom">Sponsor</a></p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/getmaipai/getmaipai.github.io/main/assets/home-media-light.jpg" alt="MaiPai Home on a laptop, showing a private chat with the household's own AI" width="720">
@@ -40,7 +40,7 @@ MaiPai was built with the help of AI. All code is tested and scanned before rele
 
 ## Sponsor
 
-MaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/getmaipai).
+MaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/JesseWebDotCom).
 
 <details>
 <summary>Legal notice</summary>

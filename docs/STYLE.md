@@ -136,7 +136,7 @@ Skeleton, in order:
       the product and that all code is tested and scanned before release.
       No AI names, no model-use talk (the install wizard covers models).
    3. Sponsor: one plain sentence on what sponsorship pays for, and the link
-      (org repos: https://github.com/sponsors/getmaipai). No banner, badge
+      (every repo: https://github.com/sponsors/JesseWebDotCom, the personal page until the org profile is approved, then the org page). No banner, badge
       or image.
    4. The standard disclaimer (docs/TRADEMARKS.md's wording, word for word
       across repos), collapsed in a `<details>` titled "Legal notice". For a

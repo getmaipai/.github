@@ -2,7 +2,7 @@
 
 The org's shared home for [MaiPai](https://getmaipai.github.io/): the standards every repo follows, the Claude Code plugin, and the org profile.
 
-[Documentation](docs/STYLE.md) · [Releases](https://github.com/getmaipai/.github/releases) · [Sponsor](https://github.com/sponsors/getmaipai)
+[Documentation](docs/STYLE.md) · [Releases](https://github.com/getmaipai/.github/releases) · [Sponsor](https://github.com/sponsors/JesseWebDotCom)
 
 ![Diagram of the MaiPai repos: Stack and Commons support Home, and Go, Bot and Catalog connect to it](docs/images/org-map.svg)
 
@@ -37,7 +37,7 @@ The org's shared home for [MaiPai](https://getmaipai.github.io/): the standards 
 
 ## Sponsor
 
-MaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/getmaipai).
+MaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/JesseWebDotCom).
 
 <details>
 <summary>Legal notice</summary>

@@ -71,8 +71,8 @@ describe('one test per rule id', () => {
 });
 
 describe('README rules', () => {
-  const blocks = (name = 'MaiPai Stack') => `## Documentation\n\n- [User docs](docs/u.md)\n\n## How it was built\n\n${name} was built with the help of AI. All code is tested and scanned before release.\n\n## Sponsor\n\nMaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/getmaipai).\n\n<details>\n<summary>Legal notice</summary>\n\nMaiPai is open-source software for personal, self-hosted, non-commercial use by you and your household. It is not affiliated with, endorsed by, or sponsored by any platform it can connect to. All product names and trademarks belong to their respective owners. You are responsible for complying with the terms and laws that apply to you and the services you access.\n\n</details>\n\nCode and documentation are licensed under [AGPL-3.0](LICENSE).\n`;
-  const head = '### A private AI.\n\n[Documentation](docs/u.md) · [Install](docs/u.md#install) · [Releases](https://example.com/r) · [Sponsor](https://github.com/sponsors/getmaipai)\n\nA short pitch.\n\n![The home screen with three rooms listed](docs/images/home.png)\n\n';
+  const blocks = (name = 'MaiPai Stack') => `## Documentation\n\n- [User docs](docs/u.md)\n\n## How it was built\n\n${name} was built with the help of AI. All code is tested and scanned before release.\n\n## Sponsor\n\nMaiPai is free and open source. Sponsorships pay for the hardware and time it takes to build and test it. [Sponsor on GitHub](https://github.com/sponsors/JesseWebDotCom).\n\n<details>\n<summary>Legal notice</summary>\n\nMaiPai is open-source software for personal, self-hosted, non-commercial use by you and your household. It is not affiliated with, endorsed by, or sponsored by any platform it can connect to. All product names and trademarks belong to their respective owners. You are responsible for complying with the terms and laws that apply to you and the services you access.\n\n</details>\n\nCode and documentation are licensed under [AGPL-3.0](LICENSE).\n`;
+  const head = '### A private AI.\n\n[Documentation](docs/u.md) · [Install](docs/u.md#install) · [Releases](https://example.com/r) · [Sponsor](https://github.com/sponsors/JesseWebDotCom)\n\nA short pitch.\n\n![The home screen with three rooms listed](docs/images/home.png)\n\n';
   const readme = (mid = '', tail = blocks()) => head + mid + tail;
   const r = (text: string) => rulesOf({ 'README.md': text, 'docs/u.md': 'x', 'docs/images/home.png': 'x', LICENSE: 'x' }, 'README.md');
 
@@ -100,7 +100,7 @@ describe('README rules', () => {
   test('readme-images',  () => expect(r(readme('![a](a.png)\n![b](b.png)\n![c](c.png)\n'))).toContain('readme-images'));
   test('readme-badges', () => expect(r(readme('![a](https://img.shields.io/1)\n![b](https://img.shields.io/2)\n![c](https://img.shields.io/3)\n![d](https://img.shields.io/4)\n![e](https://img.shields.io/5)\n'))).toContain('readme-badges'));
   test('readme-stars', () => expect(r(readme('[![Stars](https://api.star-history.com/svg?repos=x/y)](https://star-history.com)\n'))).toContain('readme-stars'));
-  test('readme-links (no Sponsor in the link row)', () => expect(r(readme().replace(' · [Sponsor](https://github.com/sponsors/getmaipai)', ''))).toContain('readme-links'));
+  test('readme-links (no Sponsor in the link row)', () => expect(r(readme().replace(' · [Sponsor](https://github.com/sponsors/JesseWebDotCom)', ''))).toContain('readme-links'));
   test('readme-blocks: a missing block', () => expect(r(readme('', blocks().replace(/## Sponsor[\s\S]*?<details>/, '<details>')))).toContain('readme-blocks'));
   test('readme-blocks: reworded legal notice', () => expect(r(readme('', blocks().replace('for personal', 'for any')))).toContain('readme-blocks'));
   test('readme-blocks: out of order', () => {
