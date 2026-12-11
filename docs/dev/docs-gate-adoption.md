@@ -6,15 +6,15 @@ audience: developer
 
 # Adopt the docs gate in a repo
 
-Bump `STD_TAG` to `std-v0.4.2` in your `scripts/check.sh`, write the first baseline once, then fix the listed pages over time. The gate runs inside the standards core, so `scripts/check.sh --docs` runs it with no other wiring.
+Bump `STD_TAG` to `std-v0.4.3` in your `scripts/check.sh`, write the first baseline once, then fix the listed pages over time. The gate runs inside the standards core, so `scripts/check.sh --docs` runs it with no other wiring.
 
 ## Change two lines in scripts/check.sh
 
 The core is already called as `bash "$STANDARDS_DIR/standards/bin/check-core.sh" .`. Change only the pin and its error message:
 
 ```bash
-STD_TAG="std-v0.4.2"
-echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.2 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
+STD_TAG="std-v0.4.3"
+echo "getmaipai/.github is missing at $STANDARDS_REPO or older than std-v0.4.3 (set MAIPAI_STANDARDS_DIR to a checkout that has standards/bin/ensure-tag.sh)"
 ```
 
 The gate needs `bun` on the PATH. The core fails with an install hint when it is missing.
@@ -38,7 +38,7 @@ A page with only one key fails `type` or `audience`. Add `generated: true` to a 
 Run this once, from the repo root, after the front matter is in place:
 
 ```bash
-STANDARDS_DIR="$(bash ../.github/standards/bin/ensure-tag.sh std-v0.4.2)"
+STANDARDS_DIR="$(bash ../.github/standards/bin/ensure-tag.sh std-v0.4.3)"
 bun "$STANDARDS_DIR/standards/bin/docs-gate.ts" . --write-baseline
 ```
 
@@ -59,9 +59,9 @@ A script that copies markdown to a site calls the gate's publish check for each 
 bun "$STANDARDS_DIR/standards/bin/docs-gate.ts" --publishable docs/user/install.md
 ```
 
-## Give the README and the docs home page a picture
+## Give the README and the site home a picture of the product
 
-The gate rule `readme-image` fails a `README.md`, and a `docs/index.md` when the repo has one, that holds no image with non-empty alt text. A badge does not count, nor does an image inside a code block. Add a real screenshot, a photo of the device or a diagram with alt text that says what it shows. If the picture cannot land yet, list the page in the baseline under `readme-image` and remove the entry when the picture lands.
+The gate rule `readme-image` fails a `README.md`, and a `docs/index.md` when the repo has one, that holds no real picture with non-empty alt text. A real picture is a screenshot, a device photo, a GIF or a diagram. An image whose path or alt text contains logo, brand, badge, shields.io, avatar, favicon or icon does not count, nor does an image inside a code block. The rule `site-home-image` does the same for the site landing source: the first existing file among `docs/site/src/app/page.tsx` (or `.jsx`, `.mdx`), `docs/site/src/pages/index.tsx` (or `.astro`) and `docs/site/index.html`. To check a built page, pass it: `bun standards/bin/docs-gate.ts . --site-html out/index.html`. If the picture cannot land yet, list the file in the baseline under the rule id and remove the entry when the picture lands.
 
 ## What the gate does not check
 

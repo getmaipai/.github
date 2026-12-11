@@ -8,7 +8,15 @@ assets) changes with ordinary commits and isn't separately versioned.
 
 ## [Unreleased]
 
-Nothing since std-v0.4.2.
+Nothing since std-v0.4.3.
+
+## [std-v0.4.3] - 2026-12-10
+
+### Changed
+- `readme-image` now needs a real picture of the product: an image whose path or alt text contains logo, brand, badge, shields.io, avatar, favicon or icon no longer counts.
+
+### Added
+- Rule `site-home-image`: the site landing source (`docs/site/src/app/page.tsx` and the other paths in `docs/dev/docs-gate-adoption.md`), or a built page passed with `--site-html`, must carry a real picture too.
 
 ## [std-v0.4.2] - 2026-12-09
 

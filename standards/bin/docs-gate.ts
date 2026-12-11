@@ -12,6 +12,7 @@
 //   bun docs-gate.ts <repo-root>                 check
 //   bun docs-gate.ts <repo-root> --write-baseline  first adoption only: record today's violations (refuses if a baseline exists)
 //   bun docs-gate.ts <repo-root> --shrink        drop baseline entries that no longer apply
+//   bun docs-gate.ts <repo> --site-html <built-home.html>...   also check a built site home page for a real picture
 //   bun docs-gate.ts --publishable <file>...     exit 1 if a file may not be published (no type/audience front matter)
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -24,7 +25,7 @@ export const RULES = [
   'link-duplicate', 'link-dead', 'em-dash', 'emoji', 'filler-word', 'user-length', 'user-jargon', 'user-wording',
   'user-exclaim',
   // README and site rules (docs/STYLE.md)
-  'readme-length', 'readme-image', 'readme-images', 'readme-badges', 'readme-stars', 'readme-links', 'readme-blocks', 'site-stars',
+  'readme-length', 'readme-image', 'site-home-image', 'readme-images', 'readme-badges', 'readme-stars', 'readme-links', 'readme-blocks', 'site-stars',
 ] as const;
 
 export const BASELINE_PATH = 'docs/.docs-gate-baseline.json';
@@ -208,19 +209,31 @@ export function checkPage(page: Page, ctx: Ctx): string[] {
   return [...new Set(out)];
 }
 
-/** True when the text carries a real picture: a markdown or HTML image with non-empty alt text that is not a badge. */
+/** A logo, badge or icon is not a picture of the product (docs/STYLE.md, readme-image). */
+const NOT_A_PICTURE = /logo|brand|badge|shields\.io|badgen|avatar|favicon|icon/i;
+
+/** True when the text carries a real picture of the product: a markdown or HTML image with non-empty alt text
+ *  whose path and alt text do not look like a logo, brand mark, badge, avatar, favicon or icon. A screenshot,
+ *  a device photo, a GIF or a diagram passes. */
 export function hasImage(text: string): boolean {
   const t = text.replace(/```[\s\S]*?```/g, '');
-  const BADGE = /shields\.io|badgen|badge/i;
   for (const m of t.matchAll(/!\[([^\]]*)\](\([^)]*\)|\[[^\]]*\])/g)) {
-    if (m[1].trim() && !BADGE.test(m[2])) return true;
+    if (m[1].trim() && !NOT_A_PICTURE.test(m[1]) && !NOT_A_PICTURE.test(m[2])) return true;
   }
-  for (const m of t.matchAll(/<img\b[^>]*>/gi)) {
-    const alt = /\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(m[0]);
-    if ((alt?.[1] ?? alt?.[2] ?? '').trim() && !BADGE.test(m[0])) return true;
+  // HTML and JSX: <img>, <Image> and <picture> children. Alt may be alt="x" or alt={expr}.
+  for (const m of t.matchAll(/<(?:img|Image)\b[^>]*?\/?>/gi)) {
+    const alt = /\balt\s*=\s*(?:"([^"]*)"|'([^']*)'|\{([^}]*)\})/i.exec(m[0]);
+    if (!(alt?.[1] ?? alt?.[2] ?? alt?.[3] ?? '').trim()) continue;
+    if (!NOT_A_PICTURE.test(m[0])) return true;
   }
   return false;
 }
+
+/** Where the gate looks for a product site's landing source (one definition; docs/dev/docs-gate-adoption.md). */
+export const SITE_HOME_FILES = [
+  'docs/site/src/app/page.tsx', 'docs/site/src/app/page.jsx', 'docs/site/src/app/page.mdx',
+  'docs/site/src/pages/index.tsx', 'docs/site/src/pages/index.astro', 'docs/site/index.html',
+];
 
 function checkReadme(body: string, ctx: Ctx): string[] {
   const out: string[] = [];
@@ -289,7 +302,7 @@ export function collect(root: string): Page[] {
   return pages;
 }
 
-export function evaluate(root: string, coreRoot: string): Record<string, string[]> {
+export function evaluate(root: string, coreRoot: string, siteHtml: string[] = []): Record<string, string[]> {
   const ctx: Ctx = { root, blocks: loadBlocks(coreRoot) };
   const all: Record<string, string[]> = {};
   for (const page of collect(root)) {
@@ -302,6 +315,14 @@ export function evaluate(root: string, coreRoot: string): Record<string, string[
     if (!/^docs\/index\.mdx?$/.test(f)) continue;
     if (hasImage(splitFrontMatter(readFileSync(resolve(root, f), 'utf8')).body)) continue;
     all[f] = [...new Set([...(all[f] ?? []), 'readme-image'])];
+  }
+  // The site landing source, when the repo has one, and any built home page the caller names (out/index.html).
+  const files = new Set(listFiles(root));
+  const home = [...SITE_HOME_FILES.filter((f) => files.has(f)).slice(0, 1), ...siteHtml];
+  for (const f of home) {
+    let text = '';
+    try { text = readFileSync(resolve(root, f), 'utf8'); } catch { continue; }
+    if (!hasImage(text)) all[f] = [...new Set([...(all[f] ?? []), 'site-home-image'])];
   }
   for (const f of findSiteStars(root, listFiles(root))) all[f] = [...(all[f] ?? []), 'site-stars'];
   return all;
@@ -316,10 +337,13 @@ function main(argv: string[]): number {
     }
     return bad ? 1 : 0;
   }
-  const root = resolve(argv.find((a) => !a.startsWith('--')) ?? '.');
+  const htmlAt = argv.indexOf('--site-html');
+  const siteHtml = htmlAt >= 0 ? argv.slice(htmlAt + 1).filter((a) => !a.startsWith('--')) : [];
+  const positional = argv.filter((a) => !a.startsWith('--') && !siteHtml.includes(a));
+  const root = resolve(positional[0] ?? '.');
   const coreRoot = resolve(dirname(new URL(import.meta.url).pathname), '..', '..');
   const baselineFile = resolve(root, BASELINE_PATH);
-  const found = evaluate(root, coreRoot);
+  const found = evaluate(root, coreRoot, siteHtml);
 
   if (argv.includes('--write-baseline')) {
     if (existsSync(baselineFile)) { console.error(`docs gate: ${BASELINE_PATH} already exists. A baseline is written once, when the gate is adopted. Fix the pages, or use --shrink to drop entries that no longer apply.`); return 1; }

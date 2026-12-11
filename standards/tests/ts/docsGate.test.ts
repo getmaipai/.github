@@ -87,6 +87,16 @@ describe('README rules', () => {
   });
   test('readme-image: an HTML img without alt does not count', () => expect(r(readme().replace(/!\[[^\n]*\n/, '<img src="docs/images/home.png">\n'))).toContain('readme-image'));
   test('readme-image: an image inside a code fence does not count', () => expect(r(readme().replace(/!\[[^\n]*\n/, '```\n![x](y.png)\n```\n'))).toContain('readme-image'));
+  test('readme-image: a logo alone does not count', () => {
+    expect(r(readme().replace(/!\[[^\n]*\n/, '![MaiPai logo](docs/images/logo.svg)\n'))).toContain('readme-image');
+    expect(r(readme().replace(/!\[[^\n]*\n/, '![MaiPai](docs/images/brand/mark.png)\n<img src="docs/images/icon.png" alt="App">\n'))).toContain('readme-image');
+  });
+  test('readme-image: a logo plus a screenshot passes; a GIF and a diagram pass', () => {
+    const logo = '![MaiPai logo](docs/images/logo.svg)\n';
+    expect(r(readme().replace(/!\[[^\n]*\n/, logo + '![The home screen](docs/images/home.png)\n'))).not.toContain('readme-image');
+    expect(r(readme().replace(/!\[[^\n]*\n/, logo + '![A short recording of pairing](docs/images/pair.gif)\n'))).not.toContain('readme-image');
+    expect(r(readme().replace(/!\[[^\n]*\n/, logo + '![How the hub and the robot connect](docs/images/arch.svg)\n'))).not.toContain('readme-image');
+  });
   test('readme-images',  () => expect(r(readme('![a](a.png)\n![b](b.png)\n![c](c.png)\n'))).toContain('readme-images'));
   test('readme-badges', () => expect(r(readme('![a](https://img.shields.io/1)\n![b](https://img.shields.io/2)\n![c](https://img.shields.io/3)\n![d](https://img.shields.io/4)\n![e](https://img.shields.io/5)\n'))).toContain('readme-badges'));
   test('readme-stars', () => expect(r(readme('[![Stars](https://api.star-history.com/svg?repos=x/y)](https://star-history.com)\n'))).toContain('readme-stars'));
@@ -112,6 +122,27 @@ describe('readme-image on the docs home page', () => {
   test('a baselined docs/index.md passes the CLI', () => {
     const root = repo({ 'docs/index.md': home(''), 'docs/.docs-gate-baseline.json': JSON.stringify({ 'docs/index.md': ['readme-image'] }) });
     expect(Bun.spawnSync(['bun', GATE, root]).exitCode).toBe(0);
+  });
+});
+
+describe('site-home-image', () => {
+  const PAGE = 'docs/site/src/app/page.tsx';
+  const tsx = (body: string) => `export default function Home() {\n  return (<main>\n    <h1>MaiPai</h1>\n${body}\n  </main>);\n}\n`;
+  const ids = (files: Record<string, string>) => rulesOf(files, PAGE);
+  test('a landing page with only a logo fails', () => expect(ids({ [PAGE]: tsx('<img src="/logo.svg" alt="MaiPai logo" />') })).toContain('site-home-image'));
+  test('a landing page with no image fails', () => expect(ids({ [PAGE]: tsx('') })).toContain('site-home-image'));
+  test('a landing page with a screenshot passes', () => expect(ids({ [PAGE]: tsx('<img src="/shots/home.png" alt="The home screen with three rooms" />') })).not.toContain('site-home-image'));
+  test('a landing page with a GIF in an Image component passes', () => expect(ids({ [PAGE]: tsx('<Image src="/shots/pair.gif" alt={t.pairAlt} width={800} height={600} />') })).not.toContain('site-home-image'));
+  test('a repo with no landing source is not checked', () => expect(evaluate(repo({ 'docs/p.md': good() }), CORE)[PAGE]).toBeUndefined());
+  test('a built home page given with --site-html is checked', () => {
+    const root = repo({ 'docs/p.md': good(), 'out/index.html': '<html><img src="logo.svg" alt="Logo"></html>', 'out2/index.html': '<html><img src="s.png" alt="Screenshot of the app"></html>' });
+    expect(evaluate(root, CORE, ['out/index.html', 'out2/index.html'])).toEqual({ 'out/index.html': ['site-home-image'] });
+  });
+  test('baselined landing page passes the CLI; a clean repo with --site-html fails on a logo-only build', () => {
+    const base = repo({ [PAGE]: tsx(''), 'docs/.docs-gate-baseline.json': JSON.stringify({ [PAGE]: ['site-home-image'] }) });
+    expect(Bun.spawnSync(['bun', GATE, base]).exitCode).toBe(0);
+    const built = repo({ 'out/index.html': '<img src="logo.png" alt="Logo">' });
+    expect(Bun.spawnSync(['bun', GATE, built, '--site-html', 'out/index.html']).exitCode).toBe(1);
   });
 });
 

@@ -85,7 +85,7 @@ Every repo follows the README skeleton in [docs/STYLE.md](docs/STYLE.md):
 logo + one-line promise, a row of links (Documentation, Install, Releases, Sponsor; Try it goes second when the product has a demo, with a short "Try it" block high on the page and the same link in the site nav and hero),
 user-voice pitch, Get started link, and the five closing blocks (documentation links,
 how it was built, sponsor, legal notice, licence line) copied from
-[README-BLOCKS.md](README-BLOCKS.md). The docs gate checks the limits, the blocks and that the README has at least one real picture with alt text (`readme-image`; `docs/index.md`, the docs home page, is held to the same rule).
+[README-BLOCKS.md](README-BLOCKS.md). The docs gate checks the limits, the blocks and that the README has at least one real picture of the product with alt text, not just a logo (`readme-image`; `docs/index.md` is held to the same rule, and the site landing source to `site-home-image`).
 READMEs are user-tier writing: the dad test applies, and the AI writing
 standards above apply everywhere.
 

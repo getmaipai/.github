@@ -2,7 +2,7 @@
 
 The five blocks that close every `getmaipai` README, in this order. Copy them; do not rewrite them. The docs gate (`standards/bin/docs-gate.ts`) reads this file: it checks each block is present, in order, and matches. `{Name}` stands for the product name, `{Licence}` for the licence name and `{Sponsor}` for the GitHub sponsors account.
 
-The picture is not a closing block but is checked with them: the README needs at least one image with non-empty alt text that is not a badge (`readme-image`). The same rule applies to `docs/index.md`, the docs home page, when a repo has one.
+The picture is not a closing block but is checked with them: the README needs at least one real picture of the product (screenshot, device photo, GIF or diagram) with non-empty alt text (`readme-image`). A logo, brand mark, badge, avatar, favicon or icon does not count. The same rule applies to `docs/index.md`, the docs home page, when a repo has one.
 
 The Try it block is conditional and sits high in the README, not among the closing blocks: use it only when the product has a demo. Text: `## Try it`, then one or two sentences saying what the demo lets you do, then a link to the user how-to page that starts it. The link row then reads Documentation · Try it · Install · Releases · Sponsor. Without a browser demo, add one plain status line saying so. The gate does not check it.
 

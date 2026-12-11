@@ -143,7 +143,7 @@ Hard limits (the calm budget):
 
 - **Total: about 100 to 150 lines**, user-facing content in the first 60. The gate fails past 160 (`readme-length`).
 - **Images: at least 1 and at most 2** (the logo plus optionally ONE composed hero
-  screenshot). At least one must be a real picture with alt text that says what it shows (a screenshot, a photo of the device or a diagram), not a badge; the gate fails a README without one (`readme-image`). Screenshot galleries live on the docs site, never in the
+  screenshot). At least one must be a real picture of the product with alt text that says what it shows (a screenshot, a photo of the device, a GIF or a diagram). A logo, brand mark, badge, avatar, favicon or icon does not count: the gate ignores any image whose path or alt text contains logo, brand, badge, shields.io, avatar, favicon or icon, and fails a README with no other image (`readme-image`). Screenshot galleries live on the docs site, never in the
   README.
 - **Badges: 4 or fewer, informational only** (license, release, chat).
   Marketing badges ("Private", "Blazing fast") are banned; zero badges is
@@ -157,7 +157,7 @@ Hard limits (the calm budget):
 
 Every product docs site shares one chrome standard:
 
-- A **picture on the home page**: `docs/index.md`, when a repo has it, carries at least one image with alt text that says what it shows (`readme-image`, the same rule as the README). Real screenshots and photos only, never the real family.
+- A **picture of the product on the home page**: `docs/index.md`, when a repo has it, carries at least one real picture with alt text (`readme-image`, the same rule as the README), and so does the site landing source (`site-home-image`). The gate looks for the landing source in the first of these that exists: `docs/site/src/app/page.tsx`, `page.jsx` or `page.mdx`, `docs/site/src/pages/index.tsx` or `index.astro`, `docs/site/index.html`. A built home page (such as `out/index.html`) is checked too when it is passed with `--site-html`. A logo alone fails. Real screenshots and photos only, never the real family.
 - When the product has a try-it demo, the same **Try it** link in the site nav and the hero, pointing at the same user how-to page as the README.
 - A visible **Sponsor** link and a **View on GitHub** link back to the repo.
 - **No star counts, star buttons or star-history anywhere.** A site source that holds a stargazer lookup or a star button fails the docs gate (`site-stars`).
