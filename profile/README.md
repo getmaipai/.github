@@ -21,10 +21,10 @@ Private, local AI on your own hardware, for just you or your whole household. No
 
 | | |
 |---|---|
-| **[MaiPai Home](https://github.com/getmaipai/home)**<br>Chat, voice, pictures and more in one private place on your own computer. | **[MaiPai Stack](https://github.com/getmaipai/stack)**<br>Installs, runs and watches your local AI engines. It stands alone, and Home is built on it. |
-| **[StackChan](https://getmaipai.github.io/stackchan/)**<br>A desk robot that talks to your own AI. Try it in your browser. | **Reachy Mini**<br>In development, not released yet. |
+| **[MaiPai Home](https://github.com/getmaipai/home)**: Your AI at home<br>Your own AI at home, for just you or everyone: chat, voice, pictures, video, music and podcasts in one private place on your own computer. | **[MaiPai Stack](https://github.com/getmaipai/stack)**: Your AI models, managed<br>One simple place to install, run and manage all your local AI models, and keep them running. MaiPai Home uses it. |
+| **[MaiPai for StackChan](https://getmaipai.github.io/stackchan/)**: Enhanced local AI<br>Upgrades your StackChan desk robot with private AI that runs at home. Use your own model or MaiPai Home. Try it in your browser. | **MaiPai for Reachy Mini**: Enhanced local AI<br>Upgrades your Reachy Mini desk robot with private AI that runs at home. Use your own model or MaiPai Home. In development, not released yet. |
 
-**Supporting and coming:** [Commons](https://github.com/getmaipai/commons) (shared libraries), [Catalog](https://github.com/getmaipai/catalog) (signed packages), and Go (an Apple TV and iPhone app, pending).
+**Supporting and coming:** [Commons](https://github.com/getmaipai/commons) (shared libraries), [Catalog](https://github.com/getmaipai/catalog) (signed add-ons for Home), Go (iPhone and Apple TV app, pending) and Desktop (Mac and Windows app, pending).
 
 See what each release adds on the [Releases page](https://github.com/getmaipai/home/releases).
 
