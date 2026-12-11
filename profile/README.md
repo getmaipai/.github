@@ -9,32 +9,24 @@
 
 <h3 align="center">Your own AI, at home. For just you or everyone.</h3>
 
-<p align="center"><a href="https://getmaipai.github.io/"><b>getmaipai.github.io</b></a></p>
-
 <p align="center">
 Private, local AI on your own hardware, for just you or your whole household. Nothing goes to the cloud.
 </p>
 
-[Documentation](https://getmaipai.github.io/) · [Releases](https://github.com/getmaipai/home/releases) · [Sponsor](https://github.com/sponsors/getmaipai)
+<p align="center"><a href="https://getmaipai.github.io/">Documentation</a> · <a href="https://github.com/getmaipai/home/releases">Releases</a> · <a href="https://github.com/sponsors/getmaipai">Sponsor</a></p>
 
----
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmaipai/getmaipai.github.io/main/assets/home-media-light.jpg" alt="MaiPai Home on a laptop, showing a private chat with the household's own AI" width="720">
+</p>
 
-- **[MaiPai Stack](https://github.com/getmaipai/stack)**: the foundation for local AI, at any size. It installs the engines and models, fits them in your computer's memory, runs and watches them, and tells you in plain words when one needs help, all behind one local address. It stands on its own, and MaiPai Home is built on it.
-- **[MaiPai Home](https://github.com/getmaipai/home)**: your own AI, at home. For just you or everyone: chat, voice, pictures, video, music, podcasts and a robot friend, all in one private place on your own computer. Every part is optional, and Home is built on MaiPai Stack.
+| | |
+|---|---|
+| **[MaiPai Home](https://github.com/getmaipai/home)**<br>Chat, voice, pictures and more in one private place on your own computer. | **[MaiPai Stack](https://github.com/getmaipai/stack)**<br>Installs, runs and watches your local AI engines. It stands alone, and Home is built on it. |
+| **[StackChan](https://getmaipai.github.io/stackchan/)**<br>A desk robot that talks to your own AI. Try it in your browser. | **Reachy Mini**<br>In development, not released yet. |
 
-![Diagram of the MaiPai repos: Stack and Commons support Home, and Go, Bot and Catalog connect to it](https://raw.githubusercontent.com/getmaipai/.github/main/docs/images/org-map.svg)
+**Supporting and coming:** [Commons](https://github.com/getmaipai/commons) (shared libraries), [Catalog](https://github.com/getmaipai/catalog) (signed packages), and Go (an Apple TV and iPhone app, pending).
 
-## What Home does today (v0.2.17)
-
-- Chat with memory and web search.
-- Voice: talk and listen.
-- Pictures and videos in Quick and Detailed, plus picture editing, all made on your own computer.
-- Kids and teens lanes with safety rules a grown-up cannot switch off, and a Videos app.
-- A setup wizard, health checks, and an AI engine that restarts itself.
-
-**Roadmap:** the Go app for iPhone and Apple TV, a Desktop app, the Bot robot companion, a package catalog, music and podcasts. None of these is released yet.
-
-<p>Built and maintained by <a href="https://github.com/JesseWebDotCom">Jesse Torres</a>.</p>
+See what each release adds on the [Releases page](https://github.com/getmaipai/home/releases).
 
 ## Documentation
 
