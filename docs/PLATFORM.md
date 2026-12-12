@@ -38,6 +38,10 @@ The libraries every product imports (`ui`, `core`, `spec`) live in
 | `bot` | MaiPai Bot | Robot companion, on any supported body. Pairs with the hub like a pod (a full replica, the hub as its brain when reachable), stands alone complete when not: that standalone promise is the MaiPai build's; a purchased body (Reachy Mini, 2026-09-27) is a connected body whose turns the hub runs, until a measurement says its compute carries more. One body layer in `bot`, a profile per body, never a fork above it. Bench-proven, rebuilt fresh on the platform design. |
 | `.github` | (this repo) | Org standards, `@maipai/standards` tooling, the shared Claude plugin, org profile |
 
+## Stock choice
+
+For every MaiPai bot, **Stock** means the maker's shipped experience and behavior stay exactly as the end user receives them. MaiPai extras, including wake words, idle sleep, quiet start, chimes, eyes or lights, volume forcing, and watchdog actions, apply only when Stock is not chosen; switching back to Stock restores anything MaiPai changed. Maker analytics and telemetry are privacy settings, not behavior, and each bot's dashboard offers them as a user option that defaults off.
+
 ## The promise and product copy
 
 MaiPai's promise: private, local AI that's actually yours. Nothing leaves the
