@@ -2,6 +2,9 @@
 
 Applies to every repo in the `getmaipai` org; a repo's own CLAUDE.md holds only project specifics and wins for that repo on a conflict (flag it).
 Detail lives in `docs/`; load the named doc first.
+Standing owner decisions, loaded every session:
+
+@~/Developer/github.com/getmaipai/.github/docs/DECISIONS.md
 
 ## Talking to Jesse (owner rules)
 
