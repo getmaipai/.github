@@ -54,6 +54,14 @@ check, a model download).
   Search works fully with no key. Why: some owners want a hosted
   index's coverage and accept the trade, but the default must stay
   private and a minor's words must never go.
+- **An adult's morning note may travel through Telegram (owner's ruling,
+  2026-12-15).** It is the one place text taken from a person's mail or
+  calendar leaves the home, through Telegram's servers, which do not
+  encrypt it. It is off until that adult turns it on, with a plain line
+  beside the switch saying so. It can carry names and subjects; links,
+  mail addresses and phone numbers are removed first. Never for a child
+  or a teen. Why: the person asked to read the note away from home, and
+  fixed words would tell them nothing.
 - **The household's own SearXNG passes a query's text to public search
   engines (owner's ruling, 2026-10-11).** It carries no identity or
   household data, and a child's or teen's query is checked first for the
