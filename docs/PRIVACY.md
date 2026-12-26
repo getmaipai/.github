@@ -29,6 +29,7 @@ check, a model download).
   that identifies the user (their YouTube account, their location for
   weather) is opt-in, connects directly from their hub to that service with
   credentials stored locally, and never transits anything of ours.
+- Outside coding agents (Claude Code, Codex, Claude API) are off by default. An adult turns one on with their own account; while it runs, that person's prompts and workspace text go to that provider, and never for a child or teen.
 - **Default-on public reads are allowed (owner's ruling, 2026-10-09).** A
   working hub needs outside data, so it may fetch named public sources by
   default (the RSS news shelf, reference-library updates). Each one carries
