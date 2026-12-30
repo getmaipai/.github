@@ -299,12 +299,29 @@ _gl_release() {
   echo "released"
 }
 
+# The newest process under the holder, so `status` names the step running now: a slow gate keeps changing it, a hung one does not.
+_gl_current_step() {
+  local pid="$1" child
+  while child="$(pgrep -P "$pid" 2>/dev/null | tail -n 1)" && [ -n "$child" ]; do pid="$child"; done
+  [ "$pid" = "$1" ] && return 0
+  ps -o etime=,command= -p "$pid" 2>/dev/null | awk '{e=$1; $1=""; sub(/^ /, ""); printf "  running: %s (%s)\n", substr($0, 1, 160), e}'
+}
+
+# Seconds since the holder record's own UTC stamp.
+_gl_held_seconds() {
+  local at="$1" then
+  then="$(date -j -u -f %Y-%m-%dT%H:%M:%SZ "$at" +%s 2>/dev/null || date -u -d "$at" +%s 2>/dev/null)" || return 0
+  echo "  held for: $(( $(date +%s) - then ))s"
+}
+
 _gl_status() {
   local holder="$GATE_LOCK_DIR/holder" queue="$GATE_LOCK_DIR/queue" pid
   if [ -f "$holder" ]; then
     pid="$(cut -f3 "$holder")"
     if _gl_alive "$pid"; then
       echo "held: $(cat "$holder")"
+      _gl_held_seconds "$(cut -f4 "$holder")"
+      _gl_current_step "$pid"
     else
       echo "held (stale, pid $pid not running): $(cat "$holder")"
     fi

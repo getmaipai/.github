@@ -337,3 +337,23 @@ describe("GATE-LOCK-01: gate-lock.sh, the machine-wide full-gate mutex", () => {
     }
   });
 });
+
+describe("gate-lock status tells a slow gate from a hung one", () => {
+  test("shows how long the holder has held it and the step it is running now", async () => {
+    const stateHome = makeStateHome();
+    const holder = spawnShell(stateHome, `bash "$G" acquire home-status && tail -f /dev/null & wait`);
+    try {
+      let out = "";
+      for (let i = 0; i < 50 && !out.includes("running: tail -f"); i++) {
+        await new Promise((done) => setTimeout(done, 100));
+        out = run(stateHome, ["status"]).stdout;
+      }
+      expect(out).toMatch(/held for: \d+s/);
+      expect(out).toMatch(/running: tail -f \/dev\/null \(\d/);
+    } finally {
+      Bun.spawnSync(["pkill", "-P", String(holder.pid)]);
+      holder.kill();
+      rmSync(stateHome, { recursive: true, force: true });
+    }
+  });
+});
