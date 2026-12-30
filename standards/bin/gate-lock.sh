@@ -299,10 +299,19 @@ _gl_release() {
   echo "released"
 }
 
+_gl_newest_child() {
+  local c found=""
+  for c in $(pgrep -P "$1" 2>/dev/null); do
+    case "$(ps -o command= -p "$c" 2>/dev/null)" in "sleep "*|"") ;; *) found="$c" ;; esac
+  done
+  printf '%s' "$found"
+}
+
 # The newest process under the holder, so `status` names the step running now: a slow gate keeps changing it, a hung one does not.
 _gl_current_step() {
   local pid="$1" child
-  while child="$(pgrep -P "$pid" 2>/dev/null | tail -n 1)" && [ -n "$child" ]; do pid="$child"; done
+  # One-second polling waits are skipped: they are never the step.
+  while child="$(_gl_newest_child "$pid")" && [ -n "$child" ]; do pid="$child"; done
   [ "$pid" = "$1" ] && return 0
   ps -o etime=,command= -p "$pid" 2>/dev/null | awk '{e=$1; $1=""; sub(/^ /, ""); printf "  running: %s (%s)\n", substr($0, 1, 160), e}'
 }
