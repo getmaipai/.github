@@ -87,6 +87,11 @@ seven base colors under their own names, `neutral` the default (the
 template's own palette and shadcn's dashboard-01 are both Neutral),
 plus `navy`, Home's former set; no Home name stands in front of a theme
 that already has one (DECISIONS.md, 2026-09-21).
+A look can also carry its own light and dark colors, type, radii and
+motion, and can be limited to one area of the app (its `scope`). All of
+it is a bundle in `commons/spec/ui/looks.json`, generated into
+`tokens.css` by `gen-looks`, never loose CSS or per-component values. A
+high contrast setting overrides a scoped look's colors.
 
 `@maipai/ui` lives in `getmaipai/commons` as the `ui` workspace (decided
 2026-09-20; the kit and shell moved there from the Stack's reconciled
